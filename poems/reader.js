@@ -3,11 +3,14 @@
 const $ = id => document.getElementById(id);
 const audio = $('audio');
 const allTopics = 'Все темы';
-let poems = [], topics = [], current, topic = allTopics;
+const ages = [[3, '3–4 года'], [5, '5–6 лет']];
+let poems = [], current, age = 3, topic = allTopics;
+
+function ageOf(poem) { return poem.age || 3; }
 
 function photo(poem) {
   const img = document.createElement('img');
-  img.src = 'photos/' + poem.id + '.jpg';
+  img.src = 'photos/' + (poem.photo || poem.id + '.jpg');
   img.alt = '';
   img.decoding = 'async';
   return img;
@@ -20,7 +23,7 @@ function button(label, action) {
   return el;
 }
 function available() {
-  return topic === allTopics ? poems : poems.filter(poem => poem.topic === topic);
+  return poems.filter(poem => ageOf(poem) === age && (topic === allTopics || poem.topic === topic));
 }
 function list() {
   $('topics').querySelectorAll('button').forEach(el => {
@@ -84,7 +87,10 @@ $('next').addEventListener('click', () => step(1));
 $('listen').addEventListener('click', async () => {
   if (!audio.paused) { audio.pause(); return; }
   const poem=current;
-  if (!audio.hasAttribute('src')) audio.src = 'audio/' + poem.id + '.mp3';
+  if (!audio.hasAttribute('src')) {
+    const revision = poem.audioRevision ? '?v=' + encodeURIComponent(poem.audioRevision) : '';
+    audio.src = 'audio/' + poem.id + '.mp3' + revision;
+  }
   $('status').textContent = '';
   try { await audio.play(); }
   catch (error) {
@@ -105,17 +111,31 @@ function highlight(line) {
 }
 window.addEventListener('pagehide', () => audio.pause());
 
+function selectAge(value, linked, updateHash = true) {
+  age = value;
+  topic = allTopics;
+  const topics = [...new Set(available().map(poem => poem.topic))];
+  $('ages').querySelectorAll('button').forEach((el, i) => {
+    el.setAttribute('aria-pressed', String(ages[i][0] === age));
+  });
+  $('topics').replaceChildren(...[allTopics, ...topics].map(name => button(name, () => {
+    topic = name;
+    list();
+    if (!available().includes(current)) open(available()[0]);
+  })));
+  list();
+  const next = linked || available()[0];
+  if (next) open(next, updateHash);
+}
+
 fetch('catalog.json').then(response => {
   if(!response.ok)throw new Error('catalog');
   return response.json();
 }).then(entries => {
   poems = entries;
-  topics = [...new Set(entries.map(poem => poem.topic))];
-  $('topics').append(...[allTopics,...topics].map(name => button(name, () => {
-    topic=name;
-    list();
-    if(!available().includes(current))open(available()[0]);
+  const linked = entries.find(poem => '#' + poem.id === location.hash);
+  $('ages').append(...ages.map(([value, name]) => button(name, () => {
+    if (age !== value) selectAge(value);
   })));
-  list();
-  open(poems.find(poem => '#' + poem.id===location.hash) || poems[0],false);
+  selectAge(linked ? ageOf(linked) : ages[0][0], linked, false);
 }).catch(() => { $('list-title').textContent='Стишки не загрузились. Обнови страницу.'; });
