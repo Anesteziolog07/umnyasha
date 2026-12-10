@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<script>if (window.caches) caches.keys().then(function (k) { k.forEach(function (n) { if (n !== 'umnyasha-1c13b642e9d2') caches.delete(n); }); });</script>
+<script>if (window.caches) caches.keys().then(function (k) { k.forEach(function (n) { if (n !== 'umnyasha-68be5f9a9b0b') caches.delete(n); }); });</script>
 <style>
 /* заставка при запуске (как экран загрузки в детских приложениях): лучи, объёмные буквы, летающие фигурки */
 #boot{position:fixed;inset:0;z-index:1000;overflow:hidden;background:linear-gradient(180deg,#46B9FF 0%,#8EDCFF 38%,#D8F7FF 66%);transition:opacity .6s ease,transform .6s ease;cursor:pointer}
@@ -589,14 +589,29 @@ main{animation:um-scr .28s ease}
 .um-pf-toys{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
 .um-pf-toys img{width:100%;aspect-ratio:1;object-fit:contain}.um-pf-toys img.um-lock{filter:brightness(0);opacity:.13}
 /* галерея раскраски */
-.um-pgal{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:10px;box-sizing:border-box;background:rgba(30,60,120,.45)}
+.um-pgal{position:absolute;inset:0;z-index:5;display:none;align-items:center;justify-content:center;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));box-sizing:border-box;background:rgba(30,60,120,.45)}
 .um-pgal.um-on{display:flex}
-.um-pgal-box{position:relative;width:100%;max-width:900px;max-height:100%;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:26px;background:#FFFFFF;touch-action:pan-y}
-.um-pgal-box strong{font-size:22px;font-weight:900;text-align:center;padding:6px 52px}
-.um-pgal-box .um-pfs-x{position:absolute;right:10px;top:10px}
-.um-pgal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:2px}
-.um-pgal-grid button{padding:0;border:0;border-radius:14px;overflow:hidden;background:#FFFFFF;cursor:pointer;box-shadow:inset 0 0 0 2px #DDE6F6}
-.um-pgal-grid img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.um-pgal-box{width:100%;max-width:880px;max-height:100%;min-height:0;box-sizing:border-box;display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:26px;background:#F2F7FF;box-shadow:0 12px 40px #1E2A4A38;color:#1E2A4A}
+.um-pgal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;padding-inline:4px}
+.um-pgal-head strong{font-size:clamp(19px,5.6vw,27px);font-weight:900;line-height:1.15}
+.um-pgal-close{display:grid;place-items:center;flex:none;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:#E1EBFB;color:#1E2A4A;cursor:pointer}
+.um-pgal-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;flex:none}
+.um-pgal-mode{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:3px 4px;border:0;border-radius:13px;background:#E6F2FF;color:#23486D;font:inherit;font-size:clamp(12px,3.8vw,15px);font-weight:900;line-height:1.15;cursor:pointer}
+.um-pgal-mode:last-child{background:#F1E8FF;color:#563C86}
+.um-pgal-mode img{width:24px;height:24px;flex:none;object-fit:contain;pointer-events:none}
+.um-pgal-filters{display:flex;flex-wrap:wrap;gap:6px;flex:none}
+.um-pgal-filter{min-height:40px;padding:5px 10px;border:1px solid #DCE7F7;border-radius:14px;background:#FFFFFF;color:#28476D;font:inherit;font-size:13px;font-weight:850;cursor:pointer}
+.um-pgal-filter[aria-pressed="true"]{border-color:#225F9C;background:#225F9C;color:#FFFFFF}
+.um-pgal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:8px;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:2px 2px 6px}
+.um-pgal-card{display:flex;flex-direction:column;align-self:start;min-width:0;padding:4px;border:2px solid #DFE8F7;border-radius:15px;background:#FFFFFF;color:#1E2A4A;font:inherit;cursor:pointer}
+.um-pgal-card[aria-current="true"]{border-color:#225F9C;background:#E6F2FF}
+.um-pgal-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;mix-blend-mode:multiply;pointer-events:none}
+.um-pgal-caption{display:flex;align-items:center;justify-content:center;min-height:32px;padding:2px 4px;font-size:clamp(13px,3.8vw,16px);font-weight:850;line-height:1.15;text-align:center}
+.um-pgal-wait{grid-column:1/-1;margin:0;padding:26px 8px;text-align:center}
+@media (min-width:540px){.um-pgal-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:730px){.um-pgal-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:950px){.um-pgal-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media (max-height:450px) and (orientation:landscape){.um-pgal-box{gap:5px;padding:8px 10px}.um-pgal-close{width:42px;height:42px}}
 /* для родителей */
 .um-pp{max-width:860px;margin:0 auto;padding:4px 16px 8px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px}
 .um-pp-hero{position:relative;overflow:hidden;padding:26px 24px 24px;border-radius:34px;color:#1E2A4A;background:linear-gradient(150deg,#FFF3D6,#FFDDE9 55%,#DCEBFF);box-shadow:0 22px 36px -24px rgba(180,90,120,.6)}
@@ -942,10 +957,11 @@ main{animation:um-scr .28s ease}
 /* раскраска: весь экран, лист посередине, инструменты-предметы по бокам */
 .um-sec-paint{background:transparent!important;box-shadow:none!important;padding:0!important}
 .um-sec-paint h1,.um-sec-paint [role=status],.um-sec-paint .um-say{display:none!important}
-.um-pw{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;box-sizing:border-box;padding:8px;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right));padding-bottom:max(8px,env(safe-area-inset-bottom));background:linear-gradient(160deg,#74C8FF,#5AB4F5 60%,#7FD0FF);touch-action:none;overflow:hidden}
+.um-pw{position:fixed;inset:0;z-index:60;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:8px;box-sizing:border-box;padding:8px;padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right));padding-bottom:max(8px,env(safe-area-inset-bottom));background:linear-gradient(160deg,#74C8FF,#5AB4F5 60%,#7FD0FF);overflow:hidden}
 .um-pw-left{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:0}
 .um-pw-b{flex:none;position:relative;width:54px;height:54px;padding:0;border:0;border-radius:16px;color:#FFFFFF;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -5px 0 rgba(10,30,70,.22),0 3px 6px rgba(10,40,90,.25)}
 .um-pw-b-x{background:linear-gradient(180deg,#6FB4FF,#2F7BEA)}.um-pw-b-undo{background:linear-gradient(180deg,#B48BFF,#7E4BE0)}.um-pw-b-bin{background:linear-gradient(180deg,#FF7D7D,#E23A3A)}.um-pw-b-cam{background:linear-gradient(180deg,#8FE08A,#3DB64A)}
+.um-pw-b-gallery{flex-direction:column;gap:1px;background:#F3F8FF;color:#24578D;font:inherit;font-size:9px;font-weight:900}
 .um-pw-b-size{background:#FFFFFF}.um-pw-b-size i{display:block;border-radius:50%}
 .um-pw-b-ok{background:linear-gradient(180deg,#FFD84D,#FFB400);color:#1E2A4A;box-shadow:inset 0 -5px 0 #D98E00,0 3px 6px rgba(10,40,90,.25)}.um-pw-b-ok.um-off{opacity:.45}
 .um-pw-paper{position:relative;min-width:0;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center}
@@ -954,6 +970,18 @@ main{animation:um-scr .28s ease}
 .um-pw-sheet canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .um-pc{pointer-events:none}
 .um-pline{touch-action:none;cursor:crosshair}
+.um-pguide-msg{display:none;position:absolute;top:7px;left:8px;right:8px;z-index:2;margin:0;text-align:center;pointer-events:none}
+.um-pguide-msg.um-on{display:block}
+.um-pguide-msg span{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:16px;background:#F0E8FF;color:#403163;font-size:clamp(12px,3.6vmin,16px);font-weight:850;line-height:1.25}
+.um-pguide-msg i{display:block;width:12px;height:12px;flex:none;border-radius:50%;background:var(--g-color,#8656C8)}
+.um-pguide-hand{display:none;position:absolute;z-index:3;top:var(--g-y0);left:var(--g-x0);width:36px;height:40px;pointer-events:none;transform:translate(-50%,-6%);filter:drop-shadow(0 3px 2px #31477948)}
+.um-pguide-hand.um-on{display:block;animation:um-pguide-move 2.2s ease-in-out infinite}
+.um-pguide-hand.um-tap{animation:um-pguide-tap 1.65s ease-in-out infinite}
+@keyframes um-pguide-move{0%,12%{top:var(--g-y0);left:var(--g-x0);opacity:1}72%,86%{top:var(--g-y1);left:var(--g-x1);opacity:1}92%,100%{top:var(--g-y1);left:var(--g-x1);opacity:0}}
+@keyframes um-pguide-tap{0%,100%{transform:translate(-50%,-6%) scale(1)}45%{transform:translate(-50%,-6%) scale(.8)}}
+@media(prefers-reduced-motion:reduce){.um-pguide-hand.um-on{animation:none}}
+.um-pw-learning .um-pw-col{opacity:.55}
+.um-pw-learning .um-pw-b:disabled{opacity:.42}
 .um-pw-win .um-pw-sheet{animation:um-pwin .7s ease}
 @keyframes um-pwin{0%,100%{transform:none}40%{transform:scale(1.03) rotate(-1deg)}70%{transform:scale(1.03) rotate(1deg)}}
 .um-pw-flash{position:absolute;inset:0;background:#FFFFFF;opacity:0;pointer-events:none}
@@ -973,10 +1001,10 @@ main{animation:um-scr .28s ease}
 .um-pw-t[aria-pressed="true"]{background:#FFFFFF;transform:scale(1.08);box-shadow:0 0 0 3px #1E2A4A}
 @media (max-aspect-ratio: 1/1){
 .um-pw{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto;padding-top:max(8px,env(safe-area-inset-top))}
-.um-pw-left{flex-direction:row}
+.um-pw-left{flex-direction:row;gap:3px}.um-pw-b{width:clamp(40px,12vw,54px);height:clamp(44px,12vw,54px)}
 .um-pw-col{flex-direction:row;width:auto;height:70px;padding:0 6px;overflow-x:auto;overflow-y:hidden;touch-action:pan-x}
 }
-@media (max-height: 400px) and (min-aspect-ratio: 1/1){.um-pw-b{width:50px;height:50px;border-radius:14px}.um-pw-left{gap:3px}.um-pw-col{width:64px}.um-pw-sw{width:50px;height:50px}.um-pw-t{width:56px;height:56px}}
+@media (max-height: 400px) and (min-aspect-ratio: 1/1){.um-pw-b{width:46px;height:44px;border-radius:14px}.um-pw-left{gap:3px}.um-pw-col{width:64px}.um-pw-sw{width:50px;height:50px}.um-pw-t{width:56px;height:56px}}
 .um-pf-art{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .um-pf-art button{padding:0;border:0;border-radius:14px;overflow:hidden;background:#F4F7FF;cursor:pointer;aspect-ratio:1;box-shadow:inset 0 0 0 2px #E3E9F7}
 .um-pf-art img{display:block;width:100%;height:100%;object-fit:cover}
@@ -1949,16 +1977,30 @@ window.__clouds(document.querySelectorAll('#boot .bt-sky svg, #um-scene .bt-sky 
 <div class="um-pw {{game.pwCls}}">
 <div class="um-pw-left">
 <button type="button" class="press um-pw-b um-pw-b-x" onClick="{{game.paintExit}}" aria-label="Выйти"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></button>
-<button type="button" class="press um-pw-b um-pw-b-undo" onClick="{{game.paintUndo}}" aria-label="Отменить"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5L3.5 10.5 9 16v-3.8c4.500 0 7.600 1.200 10 5-.6-5.600-4-9.500-10-10z"></path></svg></button>
-<button type="button" class="press um-pw-b um-pw-b-bin" onClick="{{game.paintClear}}" aria-label="Стереть всё"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V4.500h6V7"></path><path d="M6.500 7l1 13h9l1-13"></path><path d="M10 11v5M14 11v5"></path></svg></button>
-<button type="button" class="press um-pw-b um-pw-b-cam" onClick="{{game.paintPhoto}}" aria-label="Сохранить рисунок в профиль"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4.500L7.600 7H5a2.500 2.500 0 0 0-2.500 2.500v8A2.500 2.500 0 0 0 5 20h14a2.500 2.500 0 0 0 2.500-2.500v-8A2.500 2.500 0 0 0 19 7h-2.600L15 4.500z"></path><circle cx="12" cy="13.200" r="3.700" fill="#3DB64A"></circle></svg></button>
-<button type="button" class="press um-pw-b um-pw-b-size" onClick="{{game.sizeGo}}" aria-label="Толщина"><i style="width: {{game.sizeDot}}px; height: {{game.sizeDot}}px; background: {{game.selHex}}"></i></button>
-<button type="button" class="press um-pw-b um-pw-b-ok {{game.nextCls}}" onClick="{{game.paintNext}}" aria-label="Готово"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 12.500l5 5 10-11"></path></svg></button>
+<button type="button" class="press um-pw-b um-pw-b-gallery" onClick="{{game.galOpen}}" disabled="{{game.galOff}}" aria-haspopup="dialog" aria-label="Выбрать рисунок"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"></rect><circle cx="9" cy="9" r="1.5"></circle><path d="m4 17 5-4 3 2 4-5 5 5"></path></svg>Рисунки</button>
+<button type="button" class="press um-pw-b um-pw-b-undo" onClick="{{game.paintUndo}}" disabled="{{game.guideLock}}" aria-label="Отменить"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 5L3.5 10.5 9 16v-3.8c4.500 0 7.600 1.200 10 5-.6-5.600-4-9.500-10-10z"></path></svg></button>
+<button type="button" class="press um-pw-b um-pw-b-bin" onClick="{{game.paintClear}}" disabled="{{game.guideLock}}" aria-label="Стереть всё"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V4.500h6V7"></path><path d="M6.500 7l1 13h9l1-13"></path><path d="M10 11v5M14 11v5"></path></svg></button>
+<button type="button" class="press um-pw-b um-pw-b-cam" onClick="{{game.paintPhoto}}" disabled="{{game.guideLock}}" aria-label="Сохранить рисунок в профиль"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 4.500L7.600 7H5a2.500 2.500 0 0 0-2.500 2.500v8A2.500 2.500 0 0 0 5 20h14a2.500 2.500 0 0 0 2.500-2.500v-8A2.500 2.500 0 0 0 19 7h-2.600L15 4.500z"></path><circle cx="12" cy="13.200" r="3.700" fill="#3DB64A"></circle></svg></button>
+<button type="button" class="press um-pw-b um-pw-b-size" onClick="{{game.sizeGo}}" disabled="{{game.guideLock}}" aria-label="Толщина"><i style="width: {{game.sizeDot}}px; height: {{game.sizeDot}}px; background: {{game.selHex}}"></i></button>
+<button type="button" class="press um-pw-b um-pw-b-ok {{game.nextCls}}" onClick="{{game.paintNext}}" disabled="{{game.guideLock}}" aria-label="Готово"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 12.500l5 5 10-11"></path></svg></button>
 </div>
-<div class="um-pw-paper"><div class="um-pw-sheet" style="--pa: {{game.pAspect}}"><canvas class="um-pc" width="{{game.pw}}" height="{{game.ph}}"></canvas><canvas class="um-pline" width="{{game.pw}}" height="{{game.ph}}" aria-label="{{game.prompt}}"></canvas><div class="um-pw-flash {{game.flashCls}}"></div></div></div>
-<div class="um-pw-col" role="group" aria-label="Выбор"><sc-for list="{{game.swatches}}" as="c" hint-placeholder-count="12"><button type="button" class="press um-pw-sw {{c.cls}}" onClick="{{c.pick}}" aria-label="{{c.aria}}" aria-pressed="{{c.on}}" style="{{c.st}}"><sc-if value="{{c.img}}" hint-placeholder-val="{{ false }}"><img src="{{c.img}}" alt=""></sc-if></button></sc-for></div>
-<div class="um-pgal {{game.galCls}}"><div class="um-pgal-box"><strong>Выбери картинку</strong><button type="button" class="press um-pfs-x" onClick="{{game.galClose}}" aria-label="Закрыть"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button><div class="um-pgal-grid"><sc-for list="{{game.gal}}" as="k" hint-placeholder-count="0"><button type="button" class="press" onClick="{{k.pick}}" aria-label="{{k.aria}}"><img src="{{k.img}}" alt="" draggable="false"></button></sc-for></div></div></div>
-<div class="um-pw-col" role="group" aria-label="Инструменты"><sc-for list="{{game.tools}}" as="t" hint-placeholder-count="9"><button type="button" class="press um-pw-t" onClick="{{t.pick}}" aria-label="{{t.aria}}" aria-pressed="{{t.on}}"><img src="{{t.img}}" alt=""></button></sc-for></div>
+<div class="um-pw-paper"><div class="um-pw-sheet" style="--pa: {{game.pAspect}}"><canvas class="um-pc" width="{{game.pw}}" height="{{game.ph}}"></canvas><canvas class="um-pline" width="{{game.pw}}" height="{{game.ph}}" aria-label="{{game.prompt}}"></canvas><div class="um-pw-flash {{game.flashCls}}"></div><p class="um-pguide-msg {{game.guideCls}}" aria-live="polite" data-guide-step="{{game.guideStep}}" style="--g-color:{{game.guideColor}}"><span><sc-if value="{{game.guideLock}}" hint-placeholder-val="{{ false }}"><i aria-hidden="true"></i></sc-if>{{game.guideMessage}}</span></p>
+<svg class="um-pguide-hand {{game.guideHand}}" style="{{game.guideStyle}}" width="36" height="40" viewBox="0 0 36 40" aria-hidden="true"><path d="M15 22V6.8a3.1 3.1 0 0 1 6.2 0V17a3.1 3.1 0 0 1 5.3 2.3 3.1 3.1 0 0 1 4.8 2.6v4.4c0 6-3.1 10.4-8.6 10.4h-3.1c-4.1 0-5.8-2.3-7.9-5.5l-4.3-6.7a3 3 0 0 1 4.8-3.5l2.8 2.9Z" fill="#FFF4E4" stroke="#5A4287" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="18" cy="3.6" r="3" fill="#A673EE" opacity=".8"></circle></svg></div></div>
+<div class="um-pw-col" role="group" aria-label="Выбор"><sc-for list="{{game.swatches}}" as="c" hint-placeholder-count="12"><button type="button" class="press um-pw-sw {{c.cls}}" onClick="{{c.pick}}" disabled="{{game.guideLock}}" aria-label="{{c.aria}}" aria-pressed="{{c.on}}" style="{{c.st}}"><sc-if value="{{c.img}}" hint-placeholder-val="{{ false }}"><img src="{{c.img}}" alt=""></sc-if></button></sc-for></div>
+<div class="um-pgal {{game.galCls}}">
+  <div class="um-pgal-box" role="dialog" aria-modal="true" aria-labelledby="um-pgal-title">
+    <div class="um-pgal-head"><strong id="um-pgal-title">Выбери рисунок</strong><button type="button" class="press um-pgal-close" onClick="{{game.galClose}}" aria-label="Закрыть выбор рисунков"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+    <div class="um-pgal-modes" role="group" aria-label="Что порисуем">
+      <button type="button" class="press um-pgal-mode" onClick="{{game.galBlank}}"><img src="items/pencil-yellow.svg" alt="">Чистый лист</button>
+      <button type="button" class="press um-pgal-mode" onClick="{{game.galLesson}}"><img src="items/paintbrush-art.svg" alt="">Учимся рисовать</button>
+    </div>
+    <div class="um-pgal-filters" role="group" aria-label="Темы рисунков"><sc-for list="{{game.galFilters}}" as="f" hint-placeholder-count="0"><button type="button" class="press um-pgal-filter" onClick="{{f.pick}}" aria-pressed="{{f.on}}">{{f.label}}</button></sc-for></div>
+    <div class="um-pgal-grid"><sc-if value="{{game.galWaiting}}" hint-placeholder-val="{{ false }}"><p class="um-pgal-wait" aria-live="polite">{{game.galWaiting}}</p></sc-if>
+      <sc-for list="{{game.gal}}" as="k" hint-placeholder-count="0"><button type="button" class="press um-pgal-card" onClick="{{k.pick}}" aria-current="{{k.on}}" data-paint-pick="{{k.id}}"><img src="{{k.img}}" alt="" draggable="false" width="320" height="240"><span class="um-pgal-caption">{{k.label}}</span></button></sc-for>
+    </div>
+  </div>
+</div>
+<div class="um-pw-col" role="group" aria-label="Инструменты"><sc-for list="{{game.tools}}" as="t" hint-placeholder-count="9"><button type="button" class="press um-pw-t" onClick="{{t.pick}}" disabled="{{game.guideLock}}" aria-label="{{t.aria}}" aria-pressed="{{t.on}}"><img src="{{t.img}}" alt=""></button></sc-for></div>
 </div>
 </sc-if>
 <sc-if value="{{game.isTrain}}" hint-placeholder-val="{{ false }}">
@@ -3140,7 +3182,38 @@ function genTrainTopic(top) {
 var PAINT = { apple: 'яблоко', pear: 'грушу', strawberry: 'клубнику', cherry: 'вишню', orange: 'апельсин', lemon: 'лимон', grapes: 'виноград', watermelon: 'арбуз', pineapple: 'ананас', mango: 'манго', kiwi: 'киви', avocado: 'авокадо',
   carrot: 'морковку', tomato: 'помидор', eggplant: 'баклажан', corn: 'кукурузу', pepper: 'перец', hotpepper: 'острый перчик', mushroom: 'грибок',
   balloon: 'шарик', flower: 'цветок', tulip: 'тюльпан', umbrella: 'зонтик', gift: 'подарок', boot: 'сапожок', tree: 'дерево', house: 'домик',
-  car: 'машинку', bus: 'автобус', taxi: 'такси', tractor: 'трактор', firetruck: 'пожарную машину', truck: 'грузовик', helicopter: 'вертолёт', rocket: 'ракету', boat: 'кораблик' };
+  car: 'машинку', bus: 'автобус', taxi: 'такси', tractor: 'трактор', firetruck: 'пожарную машину', truck: 'грузовик', helicopter: 'вертолёт', rocket: 'ракету', boat: 'кораблик',
+  pumpkin: 'тыкву', acorn: 'жёлудь', kite: 'воздушного змея', 'spinning-top': 'юлу', 'beach-bucket': 'ведёрко', 'toy-blocks': 'кубики', backpack: 'рюкзак',
+  locomotive: 'паровоз', airplane: 'самолёт', submarine: 'подводную лодку', bicycle: 'велосипед', excavator: 'экскаватор',
+  'maple-leaf': 'клёновый лист', shell: 'ракушку', rainbow: 'радугу', mountains: 'горы', snowflake: 'снежинку' };
+var PAINT_GALLERY = [
+  { id: 'plants', title: 'Еда и цветы', items: { flower: 'Цветок', tulip: 'Тюльпан', apple: 'Яблоко', pear: 'Груша', cherry: 'Вишня', strawberry: 'Клубника', carrot: 'Морковка', pumpkin: 'Тыква', watermelon: 'Арбуз', lemon: 'Лимон' } },
+  { id: 'toys', title: 'Игрушки и дом', items: { balloon: 'Шарик', umbrella: 'Зонтик', gift: 'Подарок', house: 'Домик', kite: 'Воздушный змей', 'spinning-top': 'Юла', 'beach-bucket': 'Ведёрко', 'toy-blocks': 'Кубики', backpack: 'Рюкзак' } },
+  { id: 'wheels', title: 'Транспорт', items: { car: 'Машинка', bus: 'Автобус', truck: 'Грузовик', tractor: 'Трактор', helicopter: 'Вертолёт', rocket: 'Ракета', boat: 'Кораблик', locomotive: 'Паровоз', airplane: 'Самолёт', submarine: 'Подводная лодка', bicycle: 'Велосипед', excavator: 'Экскаватор' } },
+  { id: 'nature', title: 'Природа', items: { tree: 'Дерево', mushroom: 'Грибок', acorn: 'Жёлудь', 'maple-leaf': 'Клёновый лист', shell: 'Ракушка', rainbow: 'Радуга', mountains: 'Горы', snowflake: 'Снежинка' } }
+];
+var PAINT_LABELS = Object.assign({}, ...PAINT_GALLERY.map(function (g) { return g.items; }));
+var PAINT_NEW = ['kite', 'locomotive', 'carrot', 'rainbow', 'excavator', 'snowflake', 'pumpkin', 'spinning-top', 'airplane', 'watermelon',
+  'shell', 'beach-bucket', 'submarine', 'lemon', 'maple-leaf', 'toy-blocks', 'bicycle', 'acorn', 'mountains', 'backpack'];
+var PAINT_ORDER = PAINT_NEW.concat(Object.keys(PAINT_LABELS).filter(function (k) { return PAINT_NEW.indexOf(k) < 0; }));
+var PAINT_GUIDE_HOUSE = {
+  roof: 'M165 480L500 205L835 480Z', wall: 'M223 480H777V815H223Z',
+  left: 'M294 555H418V680H294Z', right: 'M582 555H706V680H582Z',
+  door: 'M449 815V660Q449 613 500 613Q551 613 551 660V815Z'
+};
+var PAINT_GUIDE_STEPS = [
+  { from: [165, 480], to: [500, 205], message: 'Веди пальцем вверх по пунктиру', audio: 'paint-lesson-left', paint: 'purple' },
+  { from: [500, 205], to: [835, 480], message: 'Теперь веди пальцем вниз', audio: 'paint-lesson-right', paint: 'purple' },
+  { region: 'roof', from: [500, 387], message: 'Коснись крыши', audio: 'paint-lesson-roof', paint: 'orange' },
+  { region: 'wall', from: [303, 740], message: 'Коснись стены', audio: 'paint-lesson-wall', paint: 'yellow' },
+  { region: 'left', from: [355, 615], message: 'Раскрась окно', audio: 'paint-lesson-window', paint: 'sky' },
+  { region: 'right', from: [642, 615], message: 'Теперь другое окно', audio: 'paint-lesson-second-window', paint: 'sky' },
+  { region: 'door', from: [500, 731], message: 'Раскрась дверь', audio: 'paint-lesson-door', paint: 'pink' }
+];
+function paintGuideFrame(W, H) {
+  var side = Math.min(W, H) * .96;
+  return { scale: side / 1000, x: (W - side) / 2, y: (H - side) / 2 };
+}
 var PAINT_COLORS = [['red', '#F2354F', 'Красный'], ['orange', '#FF8A1F', 'Оранжевый'], ['yellow', '#FFD126', 'Жёлтый'], ['lime', '#9BD93C', 'Салатовый'], ['green', '#22A85C', 'Зелёный'], ['mint', '#4FD8C2', 'Мятный'], ['sky', '#6CCBFF', 'Голубой'], ['blue', '#2F6FE0', 'Синий'], ['purple', '#9F4CED', 'Фиолетовый'], ['magenta', '#E04FD0', 'Сиреневый'], ['pink', '#FF8FB6', 'Розовый'], ['peach', '#FFC9A3', 'Персиковый'], ['brown', '#A9713F', 'Коричневый'], ['gray', '#9AA6B8', 'Серый'], ['white', '#FFFFFF', 'Белый'], ['black', '#2A2B36', 'Чёрный']];
 var PAINT_SIZES = [[14, 14, 'Тонкая'], [28, 22, 'Средняя'], [50, 32, 'Толстая']];
 var PAINT_TOOLS = [['fill', 'Ведёрко', 'items/bucket-blue.svg'], ['brush', 'Кисть', 'items/paintbrush-art.svg'], ['pencil', 'Карандаш', 'items/pencil-yellow.svg'], ['crayon', 'Мелок', 'items/crayon-art.svg'], ['roller', 'Валик', 'paint/ui/roller.svg'], ['tape', 'Узоры', 'paint/ui/tape.svg'], ['sticker', 'Наклейки', 'items/star-yellow.svg'], ['glitter', 'Блёстки', 'paint/ui/glitter.png'], ['eraser', 'Ластик', 'paint/ui/eraser.svg']];
@@ -3227,12 +3300,18 @@ var PAINT_ART_KEY = 'umnyasha.art';
 function loadArt() { try { var a = JSON.parse(window.localStorage.getItem(PAINT_ART_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 function saveArtList(a) { for (var i = 0; i < 6; i++) { try { window.localStorage.setItem(PAINT_ART_KEY, JSON.stringify(a)); return true; } catch (e) { a = a.slice(0, Math.max(1, a.length - 2)); } } return false; }
 TOPICS.paint = [
-  { title: 'Цветы и фрукты', learn: [], known: [], look: '#EF4444', kinds: ['flower', 'tulip', 'apple', 'pear', 'cherry', 'strawberry'] },
-  { title: 'Игрушки и дом', learn: [], known: [], look: '#EC4899', kinds: ['balloon', 'umbrella', 'gift', 'house', 'tree', 'mushroom'] },
-  { title: 'Транспорт', learn: [], known: [], look: '#3B82F6', kinds: ['car', 'bus', 'truck', 'tractor', 'helicopter', 'rocket', 'boat'] },
-  { title: 'Всё вместе', learn: [], known: [], look: 'mix', kinds: ['flower', 'tulip', 'apple', 'pear', 'cherry', 'strawberry', 'balloon', 'umbrella', 'gift', 'house', 'tree', 'mushroom', 'car', 'bus', 'truck', 'tractor', 'helicopter', 'rocket', 'boat'] }
+  { title: PAINT_GALLERY[0].title, learn: [], known: [], look: '#EF4444', kinds: Object.keys(PAINT_GALLERY[0].items) },
+  { title: PAINT_GALLERY[1].title, learn: [], known: [], look: '#EC4899', kinds: Object.keys(PAINT_GALLERY[1].items).concat(['tree', 'mushroom']) },
+  { title: PAINT_GALLERY[2].title, learn: [], known: [], look: '#3B82F6', kinds: Object.keys(PAINT_GALLERY[2].items) },
+  { title: 'Всё вместе', learn: [], known: [], look: 'mix', kinds: Object.keys(PAINT_LABELS) }
 ];
-function genPaintTopic(top) { return sample(top.kinds, 5).map(function (k) { var prompt = 'Раскрась ' + PAINT[k]; return { mode: 'paint', pic: k, prompt: prompt, say: prompt + '.', audio: 'paint-' + k }; }); }
+function paintTask(k) {
+  if (k === 'blank') return { mode: 'paint', pic: k, prompt: 'Чистый лист', say: 'Нарисуй, что хочешь.', audio: 'paint-blank' };
+  if (k === 'lesson') return { mode: 'paint', pic: k, prompt: 'Учимся рисовать домик', say: '', audio: 'paint-lesson-left' };
+  var prompt = 'Раскрась ' + PAINT[k];
+  return { mode: 'paint', pic: k, prompt: prompt, say: prompt + '.', audio: 'paint-' + k };
+}
+function genPaintTopic(top) { return sample(top.kinds, 5).map(paintTask); }
 var TOPIC_GEN = { colors: genColorTopic, train: genTrainTopic, paint: genPaintTopic };
 // подходит ли игрушка вагончику: по цвету (тема цвета) или по предмету (и цвету, если нужен такой же)
 function trainMatch(t, it, w) { return t.kinds ? it.s === t.kinds[w] && (!t.cols || it.c === t.cols[w]) : it.c === t.wagons[w]; }
@@ -3572,6 +3651,52 @@ var TRY_VOICE = { 'Попробуй ещё раз': 'try-1', 'Почти! Ещё
 // VOICE-AUTO-BEGIN: озвучка мини-игр и паровозика — записи добавляет design/tools/tts.py, руками не править
 Object.assign(VOICE, {'learn-color-orange': 'voice/learn-color-orange.mp3', 'learn-color-purple': 'voice/learn-color-purple.mp3', 'dlv-apple-1': 'voice/dlv-apple-1.mp3', 'dlv-apple-2': 'voice/dlv-apple-2.mp3', 'dlv-apple-3': 'voice/dlv-apple-3.mp3', 'dlv-apple-4': 'voice/dlv-apple-4.mp3', 'dlv-banana-1': 'voice/dlv-banana-1.mp3', 'dlv-banana-2': 'voice/dlv-banana-2.mp3', 'dlv-banana-3': 'voice/dlv-banana-3.mp3', 'dlv-banana-4': 'voice/dlv-banana-4.mp3', 'dlv-carrot-1': 'voice/dlv-carrot-1.mp3', 'dlv-carrot-2': 'voice/dlv-carrot-2.mp3', 'dlv-carrot-3': 'voice/dlv-carrot-3.mp3', 'dlv-carrot-4': 'voice/dlv-carrot-4.mp3', 'dlv-tomato-1': 'voice/dlv-tomato-1.mp3', 'dlv-tomato-2': 'voice/dlv-tomato-2.mp3', 'dlv-tomato-3': 'voice/dlv-tomato-3.mp3', 'dlv-tomato-4': 'voice/dlv-tomato-4.mp3', 'dlv-pear-1': 'voice/dlv-pear-1.mp3', 'dlv-pear-2': 'voice/dlv-pear-2.mp3', 'dlv-pear-3': 'voice/dlv-pear-3.mp3', 'dlv-pear-4': 'voice/dlv-pear-4.mp3', 'dlv-orange-1': 'voice/dlv-orange-1.mp3', 'dlv-orange-2': 'voice/dlv-orange-2.mp3', 'dlv-orange-3': 'voice/dlv-orange-3.mp3', 'dlv-orange-4': 'voice/dlv-orange-4.mp3', 'dlv-strawberry-1': 'voice/dlv-strawberry-1.mp3', 'dlv-strawberry-2': 'voice/dlv-strawberry-2.mp3', 'dlv-strawberry-3': 'voice/dlv-strawberry-3.mp3', 'dlv-strawberry-4': 'voice/dlv-strawberry-4.mp3', 'dlv-cucumber-1': 'voice/dlv-cucumber-1.mp3', 'dlv-cucumber-2': 'voice/dlv-cucumber-2.mp3', 'dlv-cucumber-3': 'voice/dlv-cucumber-3.mp3', 'dlv-cucumber-4': 'voice/dlv-cucumber-4.mp3', 'dlv-mix': 'voice/dlv-mix.mp3', 'dlv-more': 'voice/dlv-more.mp3', 'dlv-less': 'voice/dlv-less.mp3', 'dlv-diff': 'voice/dlv-diff.mp3', 'dlv-done': 'voice/dlv-done.mp3', 'dlv-ok-1': 'voice/dlv-ok-1.mp3', 'dlv-ok-2': 'voice/dlv-ok-2.mp3', 'dlv-ok-3': 'voice/dlv-ok-3.mp3', 'dlv-ok-4': 'voice/dlv-ok-4.mp3', 'train-mix': 'voice/train-mix.mp3', 'say-who': 'voice/say-who.mp3', 'say-ava': 'voice/say-ava.mp3', 'learn-color-pink': 'voice/learn-color-pink.mp3', 'learn-color-lime': 'voice/learn-color-lime.mp3', 'learn-color-sky': 'voice/learn-color-sky.mp3', 'learn-color-grey': 'voice/learn-color-grey.mp3', 'learn-color-brown': 'voice/learn-color-brown.mp3', 'paint-apple': 'voice/paint-apple.mp3', 'paint-pear': 'voice/paint-pear.mp3', 'paint-strawberry': 'voice/paint-strawberry.mp3', 'paint-cherry': 'voice/paint-cherry.mp3', 'paint-orange': 'voice/paint-orange.mp3', 'paint-lemon': 'voice/paint-lemon.mp3', 'paint-grapes': 'voice/paint-grapes.mp3', 'paint-watermelon': 'voice/paint-watermelon.mp3', 'paint-pineapple': 'voice/paint-pineapple.mp3', 'paint-mango': 'voice/paint-mango.mp3', 'paint-kiwi': 'voice/paint-kiwi.mp3', 'paint-avocado': 'voice/paint-avocado.mp3', 'paint-carrot': 'voice/paint-carrot.mp3', 'paint-tomato': 'voice/paint-tomato.mp3', 'paint-eggplant': 'voice/paint-eggplant.mp3', 'paint-corn': 'voice/paint-corn.mp3', 'paint-pepper': 'voice/paint-pepper.mp3', 'paint-hotpepper': 'voice/paint-hotpepper.mp3', 'paint-mushroom': 'voice/paint-mushroom.mp3', 'paint-balloon': 'voice/paint-balloon.mp3', 'paint-flower': 'voice/paint-flower.mp3', 'paint-tulip': 'voice/paint-tulip.mp3', 'paint-umbrella': 'voice/paint-umbrella.mp3', 'paint-gift': 'voice/paint-gift.mp3', 'paint-boot': 'voice/paint-boot.mp3', 'paint-tree': 'voice/paint-tree.mp3', 'paint-house': 'voice/paint-house.mp3', 'paint-car': 'voice/paint-car.mp3', 'paint-bus': 'voice/paint-bus.mp3', 'paint-taxi': 'voice/paint-taxi.mp3', 'paint-tractor': 'voice/paint-tractor.mp3', 'paint-firetruck': 'voice/paint-firetruck.mp3', 'paint-truck': 'voice/paint-truck.mp3', 'paint-helicopter': 'voice/paint-helicopter.mp3', 'paint-rocket': 'voice/paint-rocket.mp3', 'paint-boat': 'voice/paint-boat.mp3', 'where-red-bow': 'voice/where-red-bow.mp3', 'where-red-ball': 'voice/where-red-ball.mp3', 'where-red-balloon': 'voice/where-red-balloon.mp3', 'where-red-cube': 'voice/where-red-cube.mp3', 'where-red-star': 'voice/where-red-star.mp3', 'where-red-flower': 'voice/where-red-flower.mp3', 'where-red-tulip': 'voice/where-red-tulip.mp3', 'where-red-lollipop': 'voice/where-red-lollipop.mp3', 'where-red-boat': 'voice/where-red-boat.mp3', 'where-red-pencil': 'voice/where-red-pencil.mp3', 'where-red-car': 'voice/where-red-car.mp3', 'where-red-umbrella': 'voice/where-red-umbrella.mp3', 'where-red-cup': 'voice/where-red-cup.mp3', 'where-red-mitten': 'voice/where-red-mitten.mp3', 'where-red-house': 'voice/where-red-house.mp3', 'where-red-tshirt': 'voice/where-red-tshirt.mp3', 'where-red-gift': 'voice/where-red-gift.mp3', 'where-red-candy': 'voice/where-red-candy.mp3', 'where-red-rocket': 'voice/where-red-rocket.mp3', 'where-red-bus': 'voice/where-red-bus.mp3', 'where-red-truck': 'voice/where-red-truck.mp3', 'where-red-plane': 'voice/where-red-plane.mp3', 'where-red-helicopter': 'voice/where-red-helicopter.mp3', 'where-red-teapot': 'voice/where-red-teapot.mp3', 'where-red-pan': 'voice/where-red-pan.mp3', 'where-red-hat': 'voice/where-red-hat.mp3', 'where-red-boot': 'voice/where-red-boot.mp3', 'where-blue-bow': 'voice/where-blue-bow.mp3', 'where-blue-ball': 'voice/where-blue-ball.mp3', 'where-blue-balloon': 'voice/where-blue-balloon.mp3', 'where-blue-cube': 'voice/where-blue-cube.mp3', 'where-blue-star': 'voice/where-blue-star.mp3', 'where-blue-flower': 'voice/where-blue-flower.mp3', 'where-blue-tulip': 'voice/where-blue-tulip.mp3', 'where-blue-lollipop': 'voice/where-blue-lollipop.mp3', 'where-blue-boat': 'voice/where-blue-boat.mp3', 'where-blue-pencil': 'voice/where-blue-pencil.mp3', 'where-blue-car': 'voice/where-blue-car.mp3', 'where-blue-umbrella': 'voice/where-blue-umbrella.mp3', 'where-blue-cup': 'voice/where-blue-cup.mp3', 'where-blue-mitten': 'voice/where-blue-mitten.mp3', 'where-blue-house': 'voice/where-blue-house.mp3', 'where-blue-tshirt': 'voice/where-blue-tshirt.mp3', 'where-blue-gift': 'voice/where-blue-gift.mp3', 'where-blue-candy': 'voice/where-blue-candy.mp3', 'where-blue-rocket': 'voice/where-blue-rocket.mp3', 'where-blue-bus': 'voice/where-blue-bus.mp3', 'where-blue-truck': 'voice/where-blue-truck.mp3', 'where-blue-plane': 'voice/where-blue-plane.mp3', 'where-blue-helicopter': 'voice/where-blue-helicopter.mp3', 'where-blue-teapot': 'voice/where-blue-teapot.mp3', 'where-blue-pan': 'voice/where-blue-pan.mp3', 'where-blue-hat': 'voice/where-blue-hat.mp3', 'where-blue-boot': 'voice/where-blue-boot.mp3', 'where-yellow-bow': 'voice/where-yellow-bow.mp3', 'where-yellow-ball': 'voice/where-yellow-ball.mp3', 'where-yellow-balloon': 'voice/where-yellow-balloon.mp3', 'where-yellow-cube': 'voice/where-yellow-cube.mp3', 'where-yellow-star': 'voice/where-yellow-star.mp3', 'where-yellow-flower': 'voice/where-yellow-flower.mp3', 'where-yellow-tulip': 'voice/where-yellow-tulip.mp3', 'where-yellow-lollipop': 'voice/where-yellow-lollipop.mp3', 'where-yellow-boat': 'voice/where-yellow-boat.mp3', 'where-yellow-pencil': 'voice/where-yellow-pencil.mp3', 'where-yellow-car': 'voice/where-yellow-car.mp3', 'where-yellow-umbrella': 'voice/where-yellow-umbrella.mp3', 'where-yellow-cup': 'voice/where-yellow-cup.mp3', 'where-yellow-mitten': 'voice/where-yellow-mitten.mp3', 'where-yellow-house': 'voice/where-yellow-house.mp3', 'where-yellow-tshirt': 'voice/where-yellow-tshirt.mp3', 'where-yellow-gift': 'voice/where-yellow-gift.mp3', 'where-yellow-candy': 'voice/where-yellow-candy.mp3', 'where-yellow-rocket': 'voice/where-yellow-rocket.mp3', 'where-yellow-bus': 'voice/where-yellow-bus.mp3', 'where-yellow-truck': 'voice/where-yellow-truck.mp3', 'where-yellow-plane': 'voice/where-yellow-plane.mp3', 'where-yellow-helicopter': 'voice/where-yellow-helicopter.mp3', 'where-yellow-teapot': 'voice/where-yellow-teapot.mp3', 'where-yellow-pan': 'voice/where-yellow-pan.mp3', 'where-yellow-hat': 'voice/where-yellow-hat.mp3', 'where-yellow-boot': 'voice/where-yellow-boot.mp3', 'where-green-bow': 'voice/where-green-bow.mp3', 'where-green-ball': 'voice/where-green-ball.mp3', 'where-green-balloon': 'voice/where-green-balloon.mp3', 'where-green-cube': 'voice/where-green-cube.mp3', 'where-green-star': 'voice/where-green-star.mp3', 'where-green-flower': 'voice/where-green-flower.mp3', 'where-green-tulip': 'voice/where-green-tulip.mp3', 'where-green-lollipop': 'voice/where-green-lollipop.mp3', 'where-green-boat': 'voice/where-green-boat.mp3', 'where-green-pencil': 'voice/where-green-pencil.mp3', 'where-green-car': 'voice/where-green-car.mp3', 'where-green-umbrella': 'voice/where-green-umbrella.mp3', 'where-green-cup': 'voice/where-green-cup.mp3', 'where-green-mitten': 'voice/where-green-mitten.mp3', 'where-green-house': 'voice/where-green-house.mp3', 'where-green-tshirt': 'voice/where-green-tshirt.mp3', 'where-green-gift': 'voice/where-green-gift.mp3', 'where-green-candy': 'voice/where-green-candy.mp3', 'where-green-rocket': 'voice/where-green-rocket.mp3', 'where-green-bus': 'voice/where-green-bus.mp3', 'where-green-truck': 'voice/where-green-truck.mp3', 'where-green-plane': 'voice/where-green-plane.mp3', 'where-green-helicopter': 'voice/where-green-helicopter.mp3', 'where-green-teapot': 'voice/where-green-teapot.mp3', 'where-green-pan': 'voice/where-green-pan.mp3', 'where-green-hat': 'voice/where-green-hat.mp3', 'where-green-boot': 'voice/where-green-boot.mp3', 'where-orange-bow': 'voice/where-orange-bow.mp3', 'where-orange-ball': 'voice/where-orange-ball.mp3', 'where-orange-balloon': 'voice/where-orange-balloon.mp3', 'where-orange-cube': 'voice/where-orange-cube.mp3', 'where-orange-star': 'voice/where-orange-star.mp3', 'where-orange-flower': 'voice/where-orange-flower.mp3', 'where-orange-tulip': 'voice/where-orange-tulip.mp3', 'where-orange-lollipop': 'voice/where-orange-lollipop.mp3', 'where-orange-boat': 'voice/where-orange-boat.mp3', 'where-orange-pencil': 'voice/where-orange-pencil.mp3', 'where-orange-car': 'voice/where-orange-car.mp3', 'where-orange-umbrella': 'voice/where-orange-umbrella.mp3', 'where-orange-cup': 'voice/where-orange-cup.mp3', 'where-orange-mitten': 'voice/where-orange-mitten.mp3', 'where-orange-house': 'voice/where-orange-house.mp3', 'where-orange-tshirt': 'voice/where-orange-tshirt.mp3', 'where-orange-gift': 'voice/where-orange-gift.mp3', 'where-orange-candy': 'voice/where-orange-candy.mp3', 'where-orange-rocket': 'voice/where-orange-rocket.mp3', 'where-orange-bus': 'voice/where-orange-bus.mp3', 'where-orange-truck': 'voice/where-orange-truck.mp3', 'where-orange-plane': 'voice/where-orange-plane.mp3', 'where-orange-helicopter': 'voice/where-orange-helicopter.mp3', 'where-orange-teapot': 'voice/where-orange-teapot.mp3', 'where-orange-pan': 'voice/where-orange-pan.mp3', 'where-orange-hat': 'voice/where-orange-hat.mp3', 'where-orange-boot': 'voice/where-orange-boot.mp3', 'where-purple-bow': 'voice/where-purple-bow.mp3', 'where-purple-ball': 'voice/where-purple-ball.mp3', 'where-purple-balloon': 'voice/where-purple-balloon.mp3', 'where-purple-cube': 'voice/where-purple-cube.mp3', 'where-purple-star': 'voice/where-purple-star.mp3', 'where-purple-flower': 'voice/where-purple-flower.mp3', 'where-purple-tulip': 'voice/where-purple-tulip.mp3', 'where-purple-lollipop': 'voice/where-purple-lollipop.mp3', 'where-purple-boat': 'voice/where-purple-boat.mp3', 'where-purple-pencil': 'voice/where-purple-pencil.mp3', 'where-purple-car': 'voice/where-purple-car.mp3', 'where-purple-umbrella': 'voice/where-purple-umbrella.mp3', 'where-purple-cup': 'voice/where-purple-cup.mp3', 'where-purple-mitten': 'voice/where-purple-mitten.mp3', 'where-purple-house': 'voice/where-purple-house.mp3', 'where-purple-tshirt': 'voice/where-purple-tshirt.mp3', 'where-purple-gift': 'voice/where-purple-gift.mp3', 'where-purple-candy': 'voice/where-purple-candy.mp3', 'where-purple-rocket': 'voice/where-purple-rocket.mp3', 'where-purple-bus': 'voice/where-purple-bus.mp3', 'where-purple-truck': 'voice/where-purple-truck.mp3', 'where-purple-plane': 'voice/where-purple-plane.mp3', 'where-purple-helicopter': 'voice/where-purple-helicopter.mp3', 'where-purple-teapot': 'voice/where-purple-teapot.mp3', 'where-purple-pan': 'voice/where-purple-pan.mp3', 'where-purple-hat': 'voice/where-purple-hat.mp3', 'where-purple-boot': 'voice/where-purple-boot.mp3', 'where-white-bow': 'voice/where-white-bow.mp3', 'where-white-ball': 'voice/where-white-ball.mp3', 'where-white-balloon': 'voice/where-white-balloon.mp3', 'where-white-cube': 'voice/where-white-cube.mp3', 'where-white-star': 'voice/where-white-star.mp3', 'where-white-flower': 'voice/where-white-flower.mp3', 'where-white-tulip': 'voice/where-white-tulip.mp3', 'where-white-lollipop': 'voice/where-white-lollipop.mp3', 'where-white-boat': 'voice/where-white-boat.mp3', 'where-white-pencil': 'voice/where-white-pencil.mp3', 'where-white-car': 'voice/where-white-car.mp3', 'where-white-umbrella': 'voice/where-white-umbrella.mp3', 'where-white-cup': 'voice/where-white-cup.mp3', 'where-white-mitten': 'voice/where-white-mitten.mp3', 'where-white-house': 'voice/where-white-house.mp3', 'where-white-tshirt': 'voice/where-white-tshirt.mp3', 'where-white-gift': 'voice/where-white-gift.mp3', 'where-white-candy': 'voice/where-white-candy.mp3', 'where-white-rocket': 'voice/where-white-rocket.mp3', 'where-white-bus': 'voice/where-white-bus.mp3', 'where-white-truck': 'voice/where-white-truck.mp3', 'where-white-plane': 'voice/where-white-plane.mp3', 'where-white-helicopter': 'voice/where-white-helicopter.mp3', 'where-white-teapot': 'voice/where-white-teapot.mp3', 'where-white-pan': 'voice/where-white-pan.mp3', 'where-white-hat': 'voice/where-white-hat.mp3', 'where-white-boot': 'voice/where-white-boot.mp3', 'where-black-bow': 'voice/where-black-bow.mp3', 'where-black-ball': 'voice/where-black-ball.mp3', 'where-black-balloon': 'voice/where-black-balloon.mp3', 'where-black-cube': 'voice/where-black-cube.mp3', 'where-black-star': 'voice/where-black-star.mp3', 'where-black-flower': 'voice/where-black-flower.mp3', 'where-black-tulip': 'voice/where-black-tulip.mp3', 'where-black-lollipop': 'voice/where-black-lollipop.mp3', 'where-black-boat': 'voice/where-black-boat.mp3', 'where-black-pencil': 'voice/where-black-pencil.mp3', 'where-black-car': 'voice/where-black-car.mp3', 'where-black-umbrella': 'voice/where-black-umbrella.mp3', 'where-black-cup': 'voice/where-black-cup.mp3', 'where-black-mitten': 'voice/where-black-mitten.mp3', 'where-black-house': 'voice/where-black-house.mp3', 'where-black-tshirt': 'voice/where-black-tshirt.mp3', 'where-black-gift': 'voice/where-black-gift.mp3', 'where-black-candy': 'voice/where-black-candy.mp3', 'where-black-rocket': 'voice/where-black-rocket.mp3', 'where-black-bus': 'voice/where-black-bus.mp3', 'where-black-truck': 'voice/where-black-truck.mp3', 'where-black-plane': 'voice/where-black-plane.mp3', 'where-black-helicopter': 'voice/where-black-helicopter.mp3', 'where-black-teapot': 'voice/where-black-teapot.mp3', 'where-black-pan': 'voice/where-black-pan.mp3', 'where-black-hat': 'voice/where-black-hat.mp3', 'where-black-boot': 'voice/where-black-boot.mp3', 'train-red': 'voice/train-red.mp3', 'train-blue': 'voice/train-blue.mp3', 'train-yellow': 'voice/train-yellow.mp3', 'train-green': 'voice/train-green.mp3', 'train-orange': 'voice/train-orange.mp3', 'train-purple': 'voice/train-purple.mp3', 'train-white': 'voice/train-white.mp3', 'train-black': 'voice/train-black.mp3', 'gdn-0': 'voice/gdn-0.mp3', 'gdn-1': 'voice/gdn-1.mp3', 'gdn-2': 'voice/gdn-2.mp3', 'gdn-3': 'voice/gdn-3.mp3', 'gdn-4': 'voice/gdn-4.mp3', 'gdn-5': 'voice/gdn-5.mp3', 'gdn-6': 'voice/gdn-6.mp3', 'gdn-7': 'voice/gdn-7.mp3', 'kch-0': 'voice/kch-0.mp3', 'kch-1': 'voice/kch-1.mp3', 'kch-2': 'voice/kch-2.mp3', 'kch-3': 'voice/kch-3.mp3', 'kch-c': 'voice/kch-c.mp3', 'kch-d': 'voice/kch-d.mp3', 'wash-soap-ru': 'voice/wash-soap-ru.mp3', 'wash-rinse-ru': 'voice/wash-rinse-ru.mp3', 'wash-dryer-ru': 'voice/wash-dryer-ru.mp3', 'fin-pop': 'voice/fin-pop.mp3', 'fin-tower': 'voice/fin-tower.mp3', 'fin-tower-next': 'voice/fin-tower-next.mp3', 'fin-scales': 'voice/fin-scales.mp3', 'fin-air': 'voice/fin-air.mp3', 'fin-bush': 'voice/fin-bush.mp3', 'fin-puzzle': 'voice/fin-puzzle.mp3', 'fin-rocket': 'voice/fin-rocket.mp3', 'fin-beads': 'voice/fin-beads.mp3', 'fin-fish-ball': 'voice/fin-fish-ball.mp3', 'fin-fish-balloon': 'voice/fin-fish-balloon.mp3', 'fin-fish-cube': 'voice/fin-fish-cube.mp3', 'fin-fish-star': 'voice/fin-fish-star.mp3', 'fin-fish-flower': 'voice/fin-fish-flower.mp3', 'fin-fish-tulip': 'voice/fin-fish-tulip.mp3', 'fin-fish-lollipop': 'voice/fin-fish-lollipop.mp3', 'fin-fish-boat': 'voice/fin-fish-boat.mp3', 'fin-fish-pencil': 'voice/fin-fish-pencil.mp3', 'fin-fish-car': 'voice/fin-fish-car.mp3', 'fin-fish-umbrella': 'voice/fin-fish-umbrella.mp3', 'fin-fish-cup': 'voice/fin-fish-cup.mp3', 'fin-fish-mitten': 'voice/fin-fish-mitten.mp3', 'fin-fish-house': 'voice/fin-fish-house.mp3', 'fin-fish-tshirt': 'voice/fin-fish-tshirt.mp3', 'fin-fish-gift': 'voice/fin-fish-gift.mp3', 'fin-fish-candy': 'voice/fin-fish-candy.mp3', 'fin-fish-rocket': 'voice/fin-fish-rocket.mp3', 'fin-fish-apple': 'voice/fin-fish-apple.mp3', 'fin-fish-pear': 'voice/fin-fish-pear.mp3', 'fin-fish-banana': 'voice/fin-fish-banana.mp3', 'fin-fish-orange': 'voice/fin-fish-orange.mp3', 'fin-fish-lemon': 'voice/fin-fish-lemon.mp3', 'fin-fish-strawberry': 'voice/fin-fish-strawberry.mp3', 'fin-fish-cherry': 'voice/fin-fish-cherry.mp3', 'fin-fish-grapes': 'voice/fin-fish-grapes.mp3', 'fin-fish-carrot': 'voice/fin-fish-carrot.mp3', 'fin-fish-tomato': 'voice/fin-fish-tomato.mp3', 'fin-fish-cucumber': 'voice/fin-fish-cucumber.mp3', 'fin-fish-corn': 'voice/fin-fish-corn.mp3', 'fin-fish-eggplant': 'voice/fin-fish-eggplant.mp3', 'fin-fish-pepper': 'voice/fin-fish-pepper.mp3', 'fin-fish-tree': 'voice/fin-fish-tree.mp3', 'fin-fish-leaf': 'voice/fin-fish-leaf.mp3', 'fin-fish-sun': 'voice/fin-fish-sun.mp3', 'fin-fish-cloud': 'voice/fin-fish-cloud.mp3', 'fin-fish-bus': 'voice/fin-fish-bus.mp3', 'fin-fish-truck': 'voice/fin-fish-truck.mp3', 'fin-fish-plane': 'voice/fin-fish-plane.mp3', 'fin-fish-helicopter': 'voice/fin-fish-helicopter.mp3', 'fin-fish-teapot': 'voice/fin-fish-teapot.mp3', 'fin-fish-pan': 'voice/fin-fish-pan.mp3', 'fin-fish-hat': 'voice/fin-fish-hat.mp3', 'fin-fish-boot': 'voice/fin-fish-boot.mp3', 'fin-flash-ball': 'voice/fin-flash-ball.mp3', 'fin-bush-ball': 'voice/fin-bush-ball.mp3', 'fin-lift-ball-0': 'voice/fin-lift-ball-0.mp3', 'fin-lift-ball-1': 'voice/fin-lift-ball-1.mp3', 'fin-lift-ball-2': 'voice/fin-lift-ball-2.mp3', 'fin-flash-cube': 'voice/fin-flash-cube.mp3', 'fin-bush-cube': 'voice/fin-bush-cube.mp3', 'fin-lift-cube-0': 'voice/fin-lift-cube-0.mp3', 'fin-lift-cube-1': 'voice/fin-lift-cube-1.mp3', 'fin-lift-cube-2': 'voice/fin-lift-cube-2.mp3', 'fin-flash-car': 'voice/fin-flash-car.mp3', 'fin-bush-car': 'voice/fin-bush-car.mp3', 'fin-lift-car-0': 'voice/fin-lift-car-0.mp3', 'fin-lift-car-1': 'voice/fin-lift-car-1.mp3', 'fin-lift-car-2': 'voice/fin-lift-car-2.mp3', 'fin-flash-balloon': 'voice/fin-flash-balloon.mp3', 'fin-bush-balloon': 'voice/fin-bush-balloon.mp3', 'fin-lift-balloon-0': 'voice/fin-lift-balloon-0.mp3', 'fin-lift-balloon-1': 'voice/fin-lift-balloon-1.mp3', 'fin-lift-balloon-2': 'voice/fin-lift-balloon-2.mp3', 'fin-flash-star': 'voice/fin-flash-star.mp3', 'fin-bush-star': 'voice/fin-bush-star.mp3', 'fin-lift-star-0': 'voice/fin-lift-star-0.mp3', 'fin-lift-star-1': 'voice/fin-lift-star-1.mp3', 'fin-lift-star-2': 'voice/fin-lift-star-2.mp3', 'fin-flash-gift': 'voice/fin-flash-gift.mp3', 'fin-bush-gift': 'voice/fin-bush-gift.mp3', 'fin-lift-gift-0': 'voice/fin-lift-gift-0.mp3', 'fin-lift-gift-1': 'voice/fin-lift-gift-1.mp3', 'fin-lift-gift-2': 'voice/fin-lift-gift-2.mp3', 'fin-flash-cup': 'voice/fin-flash-cup.mp3', 'fin-bush-cup': 'voice/fin-bush-cup.mp3', 'fin-lift-cup-0': 'voice/fin-lift-cup-0.mp3', 'fin-lift-cup-1': 'voice/fin-lift-cup-1.mp3', 'fin-lift-cup-2': 'voice/fin-lift-cup-2.mp3', 'fin-flash-umbrella': 'voice/fin-flash-umbrella.mp3', 'fin-bush-umbrella': 'voice/fin-bush-umbrella.mp3', 'fin-lift-umbrella-0': 'voice/fin-lift-umbrella-0.mp3', 'fin-lift-umbrella-1': 'voice/fin-lift-umbrella-1.mp3', 'fin-lift-umbrella-2': 'voice/fin-lift-umbrella-2.mp3', 'fin-flash-boat': 'voice/fin-flash-boat.mp3', 'fin-bush-boat': 'voice/fin-bush-boat.mp3', 'fin-lift-boat-0': 'voice/fin-lift-boat-0.mp3', 'fin-lift-boat-1': 'voice/fin-lift-boat-1.mp3', 'fin-lift-boat-2': 'voice/fin-lift-boat-2.mp3', 'fin-flash-flower': 'voice/fin-flash-flower.mp3', 'fin-bush-flower': 'voice/fin-bush-flower.mp3', 'fin-lift-flower-0': 'voice/fin-lift-flower-0.mp3', 'fin-lift-flower-1': 'voice/fin-lift-flower-1.mp3', 'fin-lift-flower-2': 'voice/fin-lift-flower-2.mp3', 'fin-flash-rocket': 'voice/fin-flash-rocket.mp3', 'fin-bush-rocket': 'voice/fin-bush-rocket.mp3', 'fin-lift-rocket-0': 'voice/fin-lift-rocket-0.mp3', 'fin-lift-rocket-1': 'voice/fin-lift-rocket-1.mp3', 'fin-lift-rocket-2': 'voice/fin-lift-rocket-2.mp3', 'fin-flash-bus': 'voice/fin-flash-bus.mp3', 'fin-bush-bus': 'voice/fin-bush-bus.mp3', 'fin-lift-bus-0': 'voice/fin-lift-bus-0.mp3', 'fin-lift-bus-1': 'voice/fin-lift-bus-1.mp3', 'fin-lift-bus-2': 'voice/fin-lift-bus-2.mp3', 'fin-flash-lollipop': 'voice/fin-flash-lollipop.mp3', 'fin-bush-lollipop': 'voice/fin-bush-lollipop.mp3', 'fin-lift-lollipop-0': 'voice/fin-lift-lollipop-0.mp3', 'fin-lift-lollipop-1': 'voice/fin-lift-lollipop-1.mp3', 'fin-lift-lollipop-2': 'voice/fin-lift-lollipop-2.mp3', 'fin-flash-pencil': 'voice/fin-flash-pencil.mp3', 'fin-bush-pencil': 'voice/fin-bush-pencil.mp3', 'fin-lift-pencil-0': 'voice/fin-lift-pencil-0.mp3', 'fin-lift-pencil-1': 'voice/fin-lift-pencil-1.mp3', 'fin-lift-pencil-2': 'voice/fin-lift-pencil-2.mp3', 'fin-slots-car': 'voice/fin-slots-car.mp3', 'fin-slots-star': 'voice/fin-slots-star.mp3', 'fin-slots-ball': 'voice/fin-slots-ball.mp3', 'fin-slots-balloon': 'voice/fin-slots-balloon.mp3', 'fin-slots-cup': 'voice/fin-slots-cup.mp3', 'fin-slots-house': 'voice/fin-slots-house.mp3', 'fin-slots-rocket': 'voice/fin-slots-rocket.mp3', 'fin-slots-umbrella': 'voice/fin-slots-umbrella.mp3', 'fin-slots-gift': 'voice/fin-slots-gift.mp3', 'fin-slots-apple': 'voice/fin-slots-apple.mp3', 'fin-letter-a': 'voice/fin-letter-a.mp3', 'fin-first-a': 'voice/fin-first-a.mp3', 'fin-letter-o': 'voice/fin-letter-o.mp3', 'fin-first-o': 'voice/fin-first-o.mp3', 'fin-letter-u': 'voice/fin-letter-u.mp3', 'fin-first-u': 'voice/fin-first-u.mp3', 'fin-letter-i': 'voice/fin-letter-i.mp3', 'fin-first-i': 'voice/fin-first-i.mp3', 'fin-letter-e': 'voice/fin-letter-e.mp3', 'fin-first-e': 'voice/fin-first-e.mp3', 'fin-letter-ya': 'voice/fin-letter-ya.mp3', 'fin-first-ya': 'voice/fin-first-ya.mp3', 'fin-letter-ye': 'voice/fin-letter-ye.mp3', 'fin-first-ye': 'voice/fin-first-ye.mp3', 'fin-letter-yu': 'voice/fin-letter-yu.mp3', 'fin-first-yu': 'voice/fin-first-yu.mp3', 'fin-letter-m': 'voice/fin-letter-m.mp3', 'fin-first-m': 'voice/fin-first-m.mp3', 'fin-letter-s': 'voice/fin-letter-s.mp3', 'fin-first-s': 'voice/fin-first-s.mp3', 'fin-letter-n': 'voice/fin-letter-n.mp3', 'fin-first-n': 'voice/fin-first-n.mp3', 'fin-letter-l': 'voice/fin-letter-l.mp3', 'fin-first-l': 'voice/fin-first-l.mp3', 'fin-letter-t': 'voice/fin-letter-t.mp3', 'fin-first-t': 'voice/fin-first-t.mp3', 'fin-letter-r': 'voice/fin-letter-r.mp3', 'fin-first-r': 'voice/fin-first-r.mp3', 'fin-letter-k': 'voice/fin-letter-k.mp3', 'fin-first-k': 'voice/fin-first-k.mp3', 'fin-letter-p': 'voice/fin-letter-p.mp3', 'fin-first-p': 'voice/fin-first-p.mp3', 'fin-letter-d': 'voice/fin-letter-d.mp3', 'fin-first-d': 'voice/fin-first-d.mp3', 'fin-letter-v': 'voice/fin-letter-v.mp3', 'fin-first-v': 'voice/fin-first-v.mp3', 'fin-letter-b': 'voice/fin-letter-b.mp3', 'fin-first-b': 'voice/fin-first-b.mp3', 'fin-letter-g': 'voice/fin-letter-g.mp3', 'fin-first-g': 'voice/fin-first-g.mp3', 'fin-letter-z': 'voice/fin-letter-z.mp3', 'fin-first-z': 'voice/fin-first-z.mp3', 'fin-letter-sh': 'voice/fin-letter-sh.mp3', 'fin-first-sh': 'voice/fin-first-sh.mp3', 'fin-letter-zh': 'voice/fin-letter-zh.mp3', 'fin-first-zh': 'voice/fin-first-zh.mp3', 'fin-letter-ch': 'voice/fin-letter-ch.mp3', 'fin-first-ch': 'voice/fin-first-ch.mp3', 'fin-letter-ts': 'voice/fin-letter-ts.mp3', 'fin-first-ts': 'voice/fin-first-ts.mp3', 'fin-letter-f': 'voice/fin-letter-f.mp3', 'fin-first-f': 'voice/fin-first-f.mp3', 'fin-letter-h': 'voice/fin-letter-h.mp3', 'fin-first-h': 'voice/fin-first-h.mp3', 'fin-letter-sch': 'voice/fin-letter-sch.mp3', 'fin-first-sch': 'voice/fin-first-sch.mp3', 'fin-letter-ikr': 'voice/fin-letter-ikr.mp3', 'fin-first-ikr': 'voice/fin-first-ikr.mp3', 'fin-math-1-1': 'voice/fin-math-1-1.mp3', 'fin-math-1-2': 'voice/fin-math-1-2.mp3', 'fin-math-1-3': 'voice/fin-math-1-3.mp3', 'fin-math-1-4': 'voice/fin-math-1-4.mp3', 'fin-math-1-5': 'voice/fin-math-1-5.mp3', 'fin-math-1-6': 'voice/fin-math-1-6.mp3', 'fin-math-1-7': 'voice/fin-math-1-7.mp3', 'fin-math-1-8': 'voice/fin-math-1-8.mp3', 'fin-math-1-9': 'voice/fin-math-1-9.mp3', 'fin-math-2-1': 'voice/fin-math-2-1.mp3', 'fin-math-2-2': 'voice/fin-math-2-2.mp3', 'fin-math-2-3': 'voice/fin-math-2-3.mp3', 'fin-math-2-4': 'voice/fin-math-2-4.mp3', 'fin-math-2-5': 'voice/fin-math-2-5.mp3', 'fin-math-2-6': 'voice/fin-math-2-6.mp3', 'fin-math-2-7': 'voice/fin-math-2-7.mp3', 'fin-math-2-8': 'voice/fin-math-2-8.mp3', 'fin-math-3-1': 'voice/fin-math-3-1.mp3', 'fin-math-3-2': 'voice/fin-math-3-2.mp3', 'fin-math-3-3': 'voice/fin-math-3-3.mp3', 'fin-math-3-4': 'voice/fin-math-3-4.mp3', 'fin-math-3-5': 'voice/fin-math-3-5.mp3', 'fin-math-3-6': 'voice/fin-math-3-6.mp3', 'fin-math-3-7': 'voice/fin-math-3-7.mp3', 'fin-math-4-1': 'voice/fin-math-4-1.mp3', 'fin-math-4-2': 'voice/fin-math-4-2.mp3', 'fin-math-4-3': 'voice/fin-math-4-3.mp3', 'fin-math-4-4': 'voice/fin-math-4-4.mp3', 'fin-math-4-5': 'voice/fin-math-4-5.mp3', 'fin-math-4-6': 'voice/fin-math-4-6.mp3', 'fin-math-5-1': 'voice/fin-math-5-1.mp3', 'fin-math-5-2': 'voice/fin-math-5-2.mp3', 'fin-math-5-3': 'voice/fin-math-5-3.mp3', 'fin-math-5-4': 'voice/fin-math-5-4.mp3', 'fin-math-5-5': 'voice/fin-math-5-5.mp3', 'fin-math-6-1': 'voice/fin-math-6-1.mp3', 'fin-math-6-2': 'voice/fin-math-6-2.mp3', 'fin-math-6-3': 'voice/fin-math-6-3.mp3', 'fin-math-6-4': 'voice/fin-math-6-4.mp3', 'fin-math-7-1': 'voice/fin-math-7-1.mp3', 'fin-math-7-2': 'voice/fin-math-7-2.mp3', 'fin-math-7-3': 'voice/fin-math-7-3.mp3', 'fin-math-8-1': 'voice/fin-math-8-1.mp3', 'fin-math-8-2': 'voice/fin-math-8-2.mp3', 'fin-math-9-1': 'voice/fin-math-9-1.mp3'});
 // VOICE-AUTO-END
+
+// PAINT-VOICE-BEGIN
+Object.assign(VOICE, {
+  'paint-pumpkin': 'voice/paint-pumpkin.mp3',
+  'paint-acorn': 'voice/paint-acorn.mp3',
+  'paint-kite': 'voice/paint-kite.mp3',
+  'paint-spinning-top': 'voice/paint-spinning-top.mp3',
+  'paint-beach-bucket': 'voice/paint-beach-bucket.mp3',
+  'paint-toy-blocks': 'voice/paint-toy-blocks.mp3',
+  'paint-backpack': 'voice/paint-backpack.mp3',
+  'paint-locomotive': 'voice/paint-locomotive.mp3',
+  'paint-airplane': 'voice/paint-airplane.mp3',
+  'paint-submarine': 'voice/paint-submarine.mp3',
+  'paint-bicycle': 'voice/paint-bicycle.mp3',
+  'paint-excavator': 'voice/paint-excavator.mp3',
+  'paint-maple-leaf': 'voice/paint-maple-leaf.mp3',
+  'paint-shell': 'voice/paint-shell.mp3',
+  'paint-rainbow': 'voice/paint-rainbow.mp3',
+  'paint-mountains': 'voice/paint-mountains.mp3',
+  'paint-snowflake': 'voice/paint-snowflake.mp3',
+  'paint-gallery': 'voice/paint-gallery.mp3',
+  'paint-tool-fill': 'voice/paint-tool-fill.mp3',
+  'paint-tool-brush': 'voice/paint-tool-brush.mp3',
+  'paint-tool-pencil': 'voice/paint-tool-pencil.mp3',
+  'paint-tool-crayon': 'voice/paint-tool-crayon.mp3',
+  'paint-tool-roller': 'voice/paint-tool-roller.mp3',
+  'paint-tool-tape': 'voice/paint-tool-tape.mp3',
+  'paint-tool-sticker': 'voice/paint-tool-sticker.mp3',
+  'paint-tool-glitter': 'voice/paint-tool-glitter.mp3',
+  'paint-tool-eraser': 'voice/paint-tool-eraser.mp3',
+  'paint-color-mint': 'voice/paint-color-mint.mp3',
+  'paint-color-magenta': 'voice/paint-color-magenta.mp3',
+  'paint-color-peach': 'voice/paint-color-peach.mp3',
+  'paint-color-rainbow': 'voice/paint-color-rainbow.mp3',
+  'paint-saved': 'voice/paint-saved.mp3',
+  'paint-blank': 'voice/paint-blank.mp3',
+  'paint-lesson-left': 'voice/paint-lesson-left.mp3',
+  'paint-lesson-right': 'voice/paint-lesson-right.mp3',
+  'paint-lesson-roof': 'voice/paint-lesson-roof.mp3',
+  'paint-lesson-wall': 'voice/paint-lesson-wall.mp3',
+  'paint-lesson-window': 'voice/paint-lesson-window.mp3',
+  'paint-lesson-second-window': 'voice/paint-lesson-second-window.mp3',
+  'paint-lesson-door': 'voice/paint-lesson-door.mp3',
+  'paint-lesson-done': 'voice/paint-lesson-done.mp3'
+});
+// PAINT-VOICE-END
 var LETTER_FILE = { 'А': 'a', 'Б': 'b', 'В': 'v', 'Г': 'g', 'Д': 'd', 'Е': 'ye', 'Ж': 'zh', 'З': 'z', 'И': 'i', 'Й': 'ikr', 'К': 'k', 'Л': 'l', 'М': 'm', 'Н': 'n', 'О': 'o', 'П': 'p', 'Р': 'r', 'С': 's', 'Т': 't', 'У': 'u', 'Ф': 'f', 'Х': 'h', 'Ц': 'ts', 'Ч': 'ch', 'Ш': 'sh', 'Щ': 'sch', 'Э': 'e', 'Ю': 'yu', 'Я': 'ya' };
 // ===== ГОЛОС-END
 
@@ -3693,6 +3818,22 @@ function voicePhrases() {
   add('learn-color-orange', 'Это оранжевый цвет.'); add('learn-color-purple', 'Это фиолетовый цвет.');
   DLV.forEach(function (g) { [1, 2, 3, 4].forEach(function (n) { add('dlv-' + g[0] + '-' + n, dlvText(g, n)); }); }); add('dlv-mix', 'Смотри на заказ! Собери всё, что нужно!'); add('dlv-more', 'Ой! Чего-то не хватает!'); add('dlv-less', 'Ой! Тут лишнее!'); add('dlv-diff', 'Ой! Заказ был другой!'); add('dlv-done', 'Ура! Все заказы доставлены! Вот твоя новая игрушка!'); Object.keys(DLV_OK).forEach(function (t) { add(DLV_OK[t], t); }); add('train-mix', 'Разложи игрушки по вагончикам.'); add('say-who', 'Кто играет? Нажми на свою аватарку.'); add('say-ava', 'Выбери картинку для своего профиля.'); add('learn-color-pink', 'Это розовый цвет.'); add('learn-color-lime', 'Это салатовый цвет.'); add('learn-color-sky', 'Это голубой цвет.'); add('learn-color-grey', 'Это серый цвет.'); add('learn-color-brown', 'Это коричневый цвет.');
   Object.keys(PAINT).forEach(function (k) { add('paint-' + k, 'Раскрась ' + PAINT[k] + '.'); });
+  PAINT_TOOLS.forEach(function (tool) { add('paint-tool-' + tool[0], tool[1] + '.'); });
+  add('paint-gallery', 'Выбери рисунок.');
+  add('paint-color-mint', 'Мятный цвет.');
+  add('paint-color-magenta', 'Сиреневый цвет.');
+  add('paint-color-peach', 'Персиковый цвет.');
+  add('paint-color-rainbow', 'Радуга.');
+  add('paint-saved', 'Рисунок сохранён.');
+  add('paint-blank', 'Нарисуй, что хочешь.');
+  add('paint-lesson-left', 'Проведи пальцем вверх по пунктиру.');
+  add('paint-lesson-right', 'Теперь проведи пальцем вниз.');
+  add('paint-lesson-roof', 'Коснись крыши.');
+  add('paint-lesson-wall', 'Коснись стены.');
+  add('paint-lesson-window', 'Раскрась окно.');
+  add('paint-lesson-second-window', 'Теперь другое окно.');
+  add('paint-lesson-door', 'Раскрась дверь.');
+  add('paint-lesson-done', 'Домик готов! Теперь добавь свои детали.');
   Object.keys(C).forEach(function (c) { add('where-' + c + '-bow', 'Где ' + nameOf('bow', c) + '?'); RECOLOR.forEach(function (s) { add('where-' + c + '-' + s, 'Где ' + nameOf(s, c) + '?'); }); });
   Object.keys(C).forEach(function (c) { add('train-' + c, 'Положи ' + plNom(c) + ' игрушки в ' + C[c].m + ' вагончик.'); });
   add('gdn-0', 'Посади семечко.'); add('gdn-1', 'Полей из лейки.'); add('gdn-2', 'Открой солнышко.'); add('gdn-3', 'Нажми на бутон.'); add('gdn-4', 'Полей ещё раз.'); add('gdn-5', 'Собери урожай.'); add('gdn-6', 'Вытяни морковку.'); add('gdn-7', 'Собери́ буке́т.'); add('kch-0', 'Положи́ проду́кты в ми́ску.'); add('kch-1', 'Перемеша́й те́сто.'); add('kch-2', 'Вы́лей те́сто в фо́рму.'); add('kch-3', 'Поста́вь торт в духо́вку.'); add('kch-c', 'Вы́бери крем.'); add('kch-d', 'Укра́сь торт, как хо́чешь!'); add('wash-soap-ru', 'Потри́ маши́нку гу́бкой.'); add('wash-rinse-ru', 'Смо́й пе́ну водо́й.'); add('wash-dryer-ru', 'Вы́суши маши́нку фе́ном.');
@@ -5994,7 +6135,7 @@ var BACK = tx('?', { bg: 'transparent', fg: '#FFFFFF', fs: 38, size: 48 });
 function starRow(n, size) { return [0, 1, 2].map(function (i) { return { fill: i < n ? '#FFB400' : '#E6EAF5', stroke: i < n ? '#E09A00' : '#D3D9EA', size: size }; }); }
 function loadStore() { try { var raw = window.localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) || {} : {}; } catch (e) { return {}; } }
 function saveStore(data) { try { window.localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (e) {} }
-function fresh() { return { pfTab: '', paintGal: true, memoOpen: false, wrong: {}, solved: false, done: {}, step: 0, flash: -1, up: [], matched: {}, lock: false, fb: null, tr: {}, trSel: -1, trBad: -1, trBadW: -1, trGo: false, fin: null, finBad: null, finLock: false, topicSheet: false, paintDone: false, paintTouched: false, resumeG: '' }; }
+function fresh() { return { pfTab: '', paintGal: true, paintGroup: 'all', memoOpen: false, wrong: {}, solved: false, done: {}, step: 0, flash: -1, up: [], matched: {}, lock: false, fb: null, tr: {}, trSel: -1, trBad: -1, trBadW: -1, trGo: false, fin: null, finBad: null, finLock: false, topicSheet: false, paintDone: false, paintTouched: false, resumeG: '' }; }
 
 // SFX-BEGIN: звуки синтезируются здесь; выбраны на странице прослушки «Звуки Умняши» (2026-10-26)
 // нажатие — «Камешек», верно — «Две нотки», ошибка — «Тук-тук», звезда — «Три нотки вверх», победа — «Хрустальная лесенка»
@@ -6271,7 +6412,9 @@ class Component extends DCLogic {
   }
   // малыши 3–4 лет не читают: им задание звучит само; остальным — по кнопке с динамиком; знакомство звучит всем
   autoSay(task) {
-    if (!task || !this.state.sound || task.mode === 'paint' || (this.state.age !== '3-4' && task.mode !== 'learn' && task.kind !== 'wash')) return;   // задание раскраски звучит, когда ребёнок выбрал картинку
+    if (!task || !this.state.sound) return;
+    if (task.mode === 'paint') { if (this.state.paintGal) this.playVoice('paint-gallery'); else this.paintSay(task); return; }
+    if (this.state.age !== '3-4' && task.mode !== 'learn' && task.kind !== 'wash') return;
     if (task.mode === 'memory') { if (this._pairsSaid === this._lvStart) return; this._pairsSaid = this._lvStart; }
     if (task.mode === 'fin' && FIN_PLAY[task.kind] && !this.playOnce(task.audio)) return;   // «Сад», «Автомойка»: подсказка звучит один раз за заход, дальше не надоедает   // «Найди пару»: правило звучит один раз в начале, дальше не повторяется
     var a = task.memo && !this.state.memoOpen ? task.memo.audio : task.audio;
@@ -6594,6 +6737,7 @@ class Component extends DCLogic {
   paintInit(t) {
     if (typeof Image === 'undefined' || typeof document === 'undefined' || !document.createElement) return;
     var self = this, tok = this._pt = (this._pt || 0) + 1; this._p = null; this.paintThumbs();
+    if (this.state.paintGal) this.paintGalleryFocus('.um-pgal-close');
     if (!this._artP) this._artP = paintArtLoad();
     var go = function (n) {
       if (tok !== self._pt || n > 60) return;
@@ -6601,52 +6745,194 @@ class Component extends DCLogic {
       if (!r || r.width < 40 || r.height < 40) { setTimeout(function () { go(n + 1); }, 50); return; }
       var k = 1100 / Math.max(r.width, r.height), W = Math.round(r.width * k), H = Math.round(r.height * k), d = self.state.paintDims;
       if (!d || d[0] !== W || d[1] !== H) self.setState({ paintDims: [W, H] });
-      self._artP.then(function (art) { self.paintStart(t, art[t.pic], W, H, tok, 0); }).catch(function () { delete self._artP; });
+      if (t.pic === 'blank' || t.pic === 'lesson') self.paintStart(t, null, W, H, tok, 0);
+      else self._artP.then(function (art) { self.paintStart(t, art[t.pic], W, H, tok, 0); }).catch(function () { delete self._artP; });
     };
     go(0);
   }
   paintStart(t, art, W, H, tok, n) {
-    var self = this; if (tok !== this._pt || !art) return;
+    var self = this; if (tok !== this._pt || (!art && t.pic !== 'blank' && t.pic !== 'lesson')) return;
     var pc = document.querySelector('.um-pc'), ln = document.querySelector('.um-pline');
     if (!pc || !ln || pc.width !== W || ln.height !== H) { if (n < 60) setTimeout(function () { self.paintStart(t, art, W, H, tok, n + 1); }, 40); return; }
-    var x = pc.getContext('2d'), L = ln.getContext('2d', { willReadFrequently: true }); x.clearRect(0, 0, W, H); this.paintScene(L, W, H, art);
-    var d = L.getImageData(0, 0, W, H).data, wall = new Uint8Array(W * H); for (var i = 0; i < W * H; i++) wall[i] = d[i * 4 + 3] > 110 ? 1 : 0;
-    this._p = { W: W, H: H, x: x, pc: pc, ln: ln, wall: wall, undo: [], pats: {}, hue: 0, saved: false };
+    var x = pc.getContext('2d'), L = ln.getContext('2d', { willReadFrequently: true });
+    x.clearRect(0, 0, W, H); L.clearRect(0, 0, W, H);
+    var p = this._p = { W: W, H: H, x: x, pc: pc, ln: ln, line: L, wall: new Uint8Array(W * H), undo: [], pats: {}, hue: 0, saved: false };
+    if (art) { this.paintScene(L, W, H, art); this.paintWalls(p); }
+    if (t.pic === 'lesson') this.paintGuideOutline(p, this.state.paintLessonStep);
+  }
+  paintWalls(p) {
+    var d = p.line.getImageData(0, 0, p.W, p.H).data;
+    for (var i = 0; i < p.wall.length; i++) p.wall[i] = d[i * 4 + 3] > 110 ? 1 : 0;
+  }
+  paintGuideOutline(p, phase) {
+    var L = p.line, f = paintGuideFrame(p.W, p.H);
+    L.setTransform(1, 0, 0, 1, 0, 0); L.clearRect(0, 0, p.W, p.H);
+    L.setTransform(f.scale, 0, 0, f.scale, f.x, f.y);
+    L.lineWidth = 9; L.lineJoin = L.lineCap = 'round';
+    var dark = '#344D70'; L.strokeStyle = phase < 2 ? '#BACAE0' : dark;
+    Object.keys(PAINT_GUIDE_HOUSE).filter(function (k) { return k !== 'roof'; }).forEach(function (k) {
+      L.stroke(new Path2D(PAINT_GUIDE_HOUSE[k]));
+    });
+    if (phase >= 2) L.stroke(new Path2D(PAINT_GUIDE_HOUSE.roof));
+    else {
+      L.stroke(new Path2D('M165 480H835'));
+      for (var i = 0; i < 2; i++) {
+        var edge = PAINT_GUIDE_STEPS[i];
+        L.strokeStyle = i < phase ? dark : i === phase ? '#8656C8' : '#BACAE0';
+        L.setLineDash(i === phase ? [17, 15] : []);
+        L.beginPath(); L.moveTo(edge.from[0], edge.from[1]); L.lineTo(edge.to[0], edge.to[1]); L.stroke();
+      }
+    }
+    L.setLineDash([]); L.setTransform(1, 0, 0, 1, 0, 0);
+    if (phase >= 2) this.paintWalls(p);
   }
   // сцена вокруг рисунка: земля или море, солнце, облака. Закрытая фигура стирает линии под собой, поэтому ничего не просвечивает
-  paintScene(L, W, H, art) {
-    var m = Math.min(W, H), lw = Math.max(W, H) / 1100 * 6.2, wide = W >= H, scene = art.scene;
+  paintScene(L, W, H, art, subjectOnly) {
+    var m = Math.min(W, H), lw = Math.max(W, H) / 1100 * (subjectOnly ? 9.5 : 6.2), wide = W >= H, scene = art.scene;
     L.setTransform(1, 0, 0, 1, 0, 0); L.clearRect(0, 0, W, H); L.lineCap = 'round'; L.lineJoin = 'round'; L.strokeStyle = '#22232E'; L.lineWidth = lw;
     var shape = function (p, open) { if (!open) { L.globalCompositeOperation = 'destination-out'; L.fill(p); L.globalCompositeOperation = 'source-over'; } L.stroke(p); };
     var wave = function (y, amp, n, ph) { var p = new Path2D(), st = (W + 80) / n; p.moveTo(-40, y); for (var i = 0; i < n; i++) { var x0 = -40 + i * st, s = (i + ph) % 2 ? 1 : -1; p.bezierCurveTo(x0 + st * .35, y + amp * s, x0 + st * .65, y + amp * s, x0 + st, y); } return p; };
     var cloud = function (cx, cy, s) { var p = new Path2D('M-100 30C-142 30-150-22-105-28C-100-72-40-82-15-50C10-88 80-76 86-30C136-30 142 30 100 30Z'), q = new Path2D(); q.addPath(p, new DOMMatrix([s, 0, 0, s, cx, cy])); shape(q); };
     var sun = function (cx, cy, r) { for (var i = 0; i < 8; i++) { var a = i * Math.PI / 4 + .2, p = new Path2D(), w = r * .16, u = Math.cos(a), v = Math.sin(a), h = Math.PI / 2; p.arc(cx + r * 1.62 * u, cy + r * 1.62 * v, w, a - h, a + h); p.arc(cx + r * 1.3 * u, cy + r * 1.3 * v, w, a + h, a + 3 * h); p.closePath(); shape(p); } var c = new Path2D(); c.arc(cx, cy, r, 0, 6.3); shape(c); };   /* лучи-капельки с круглыми концами */
     var gy = H * (scene === 'sky' ? .9 : wide ? .86 : .84);
+    if (!subjectOnly) {
     sun(wide ? W * .1 : W * .17, H * (wide ? .17 : .1), m * (wide ? .085 : .08));
     cloud(wide ? W * .88 : W * .78, H * (wide ? .14 : .09), m / (wide ? 560 : 640));
     if (scene === 'sky') { cloud(W * .1, H * .56, m / 760); cloud(W * .9, H * .6, m / 700); }
     if (scene === 'ground') { if (wide) cloud(W * .68, H * .1, m / 900); L.stroke(wave(H * (wide ? .72 : .74), H * .05, 3, 1)); }
     if (scene === 'sea') { L.stroke(wave(H * .7, H * .018, wide ? 9 : 5, 0)); L.stroke(wave(H * .85, H * .022, wide ? 7 : 4, 1)); } else L.stroke(wave(gy, H * .018, wide ? 4 : 2, 0));
     if (scene !== 'sea') [[.07, .95], [.2, .93], [.8, .94], [.93, .96]].forEach(function (g) { var t = new Path2D(), u = W * g[0], v = H * g[1], s = m * .03; t.moveTo(u - s, v); t.quadraticCurveTo(u - s * .8, v - s, u - s * 1.2, v - s * 1.5); t.moveTo(u, v); t.lineTo(u, v - s * 1.8); t.moveTo(u + s, v); t.quadraticCurveTo(u + s * .8, v - s, u + s * 1.2, v - s * 1.5); L.stroke(t); });
-    var B = wide ? Math.min(W * .62, H * .78) : Math.min(W * .9, H * .6), cx = W / 2, top = scene === 'sky' ? H * .47 - B / 2 : scene === 'sea' ? H * .79 - B * .885 : gy - B * .985;
+    }
+    var B = subjectOnly ? m * .94 : wide ? Math.min(W * .62, H * .78) : Math.min(W * .9, H * .6);
+    var cx = W / 2, top = subjectOnly ? (H - B) / 2 : scene === 'sky' ? H * .47 - B / 2 : scene === 'sea' ? H * .79 - B * .885 : gy - B * .985;
     L.setTransform(B / 1000, 0, 0, B / 1000, cx - B / 2, top); if (art.im) {   // картинка: белое нутро стирает линии сцены, потом всё белое становится прозрачным, остаются только чернила
       L.globalCompositeOperation = 'destination-out'; L.drawImage(art.im, 0, 0, 1000, 1000); L.globalCompositeOperation = 'source-over'; L.drawImage(art.im, 0, 0, 1000, 1000); L.setTransform(1, 0, 0, 1, 0, 0);
       var g = L.getImageData(0, 0, W, H), q = g.data; for (var i = 0; i < q.length; i += 4) { if (!q[i + 3]) continue; var ink = Math.min(255, (255 - Math.min(q[i], q[i + 1], q[i + 2])) * 1.15); q[i + 3] = q[i + 3] * ink / 255; q[i] = 34; q[i + 1] = 35; q[i + 2] = 46; } L.putImageData(g, 0, 0);
     } else art.p.forEach(function (s) { var p = new Path2D(s.d); L.lineWidth = (s.w ? s.w * .62 : 7.6) / 7.6 * lw * 1000 / B; shape(p, s.o); });
     L.setTransform(1, 0, 0, 1, 0, 0);
   }
-  // значки рисунков для галереи и печати: рисуем один раз
+  // Галерея показывает сам предмет крупно. На игровом холсте и при печати остаётся вся сцена.
+  paintThumbnail(source, target, art) {
+    var W = source.canvas.width, H = source.canvas.height;
+    this.paintScene(source, W, H, art, true);
+    var ink = source.getImageData(0, 0, W, H).data, left = W, right = -1, top = H, bottom = -1;
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+      if (ink[(y * W + x) * 4 + 3] < 60) continue;
+      left = Math.min(left, x); right = Math.max(right, x); top = Math.min(top, y); bottom = y;
+    }
+    target.fillStyle = '#FFFFFF'; target.fillRect(0, 0, W, H);
+    if (right < left) return;
+    var width = right - left + 1, height = bottom - top + 1;
+    var scale = Math.min((W - 40) / width, (H - 32) / height);
+    target.drawImage(source.canvas, left, top, width, height,
+      (W - width * scale) / 2, (H - height * scale) / 2, width * scale, height * scale);
+  }
   paintThumbs() {
     var self = this; if (this._thumbsGo || typeof document === 'undefined' || !document.createElement) return; this._thumbsGo = true;
+    if (!this._paintGalleryKeys) {
+      this._paintGalleryKeys = true;
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' && e.key !== 'Tab') return;
+        var dialog = document.querySelector('.um-pgal.um-on .um-pgal-box');
+        if (dialog) self.paintGalleryKey(e, dialog);
+      });
+    }
     if (!this._artP) this._artP = paintArtLoad();
     // по одному рисунку за раз, чтобы экран не замирал на телефоне
-    this._artP.then(function (art) { self._art = art; var keys = Object.keys(art), i = 0, c = document.createElement('canvas'); c.width = 320; c.height = 240; var x = c.getContext('2d'), d = document.createElement('canvas'); d.width = 320; d.height = 240; var y = d.getContext('2d');
-      var one = function () { if (i >= keys.length) { self.setState({ thumbs: Date.now() }); return; } var k = keys[i++]; self.paintScene(x, 320, 240, art[k]); y.fillStyle = '#FFFFFF'; y.fillRect(0, 0, 320, 240); y.drawImage(c, 0, 0); PAINT_THUMBS[k] = d.toDataURL('image/jpeg', .8); if (i % 5 === 0) self.setState({ thumbs: Date.now() }); setTimeout(one, 12); }; one();
-    }).catch(function () { self._thumbsGo = false; });
+    this._artP.then(function (art) {
+      self._art = art;
+      var keys = PAINT_ORDER.filter(function (k) { return art[k]; }), i = 0;
+      var c = document.createElement('canvas'), d = document.createElement('canvas');
+      c.width = d.width = 320; c.height = d.height = 240;
+      var x = c.getContext('2d', { willReadFrequently: true }), y = d.getContext('2d');
+      var one = function () {
+        if (i >= keys.length) { self.setState({ thumbs: Date.now(), thumbsError: false }); return; }
+        var k = keys[i++]; self.paintThumbnail(x, y, art[k]); PAINT_THUMBS[k] = d.toDataURL('image/jpeg', .83);
+        if (i === 1 || i % 5 === 0) self.setState({ thumbs: Date.now(), thumbsError: false });
+        setTimeout(one, 12);
+      }; one();
+    }).catch(function () { self._thumbsGo = false; delete self._artP; self.setState({ thumbsError: true }); });
   }
-  paintChoose(k) {
-    var st = this.state, tasks = st.tasks.slice(), prompt = 'Раскрась ' + PAINT[k], t = Object.assign({}, tasks[st.ti], { pic: k, prompt: prompt, say: prompt + '.', audio: 'paint-' + k }); tasks[st.ti] = t;
-    this.snd('tap'); this.setState({ tasks: tasks, paintGal: false, paintTouched: false }); this.paintInit(t); if (st.sound && VOICE[t.audio]) this.playVoice(t.audio);
+  paintGalleryFocus(selector) {
+    if (typeof requestAnimationFrame === 'undefined') return;
+    requestAnimationFrame(function () {
+      var control = document.querySelector(selector);
+      if (control) control.focus({ preventScroll: true });
+    });
+  }
+  paintGallery(open) {
+    this.snd('tap'); this.setState({ paintGal: open });
+    if (open) { this.paintGuideStop(); this.paintThumbs(); if (this.state.sound) this.playVoice('paint-gallery'); }
+    this.paintGalleryFocus(open ? '.um-pgal-close' : '.um-pw-b-gallery');
+  }
+  paintGalleryFilter(id) {
+    this.setState({ paintGroup: id });
+    var grid = document.querySelector('.um-pgal-grid');
+    if (grid) grid.scrollTop = 0;
+  }
+  paintGalleryKey(e, dialog) {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.paintChoose(this.state.tasks[this.state.ti].pic); return; }
+    var controls = dialog.querySelectorAll('button'), first = controls[0], last = controls[controls.length - 1];
+    if (!dialog.contains(document.activeElement)) { e.preventDefault(); first.focus(); return; }
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+  }
+  paintChoose(k, startOver) {
+    var st = this.state, t = st.tasks[st.ti];
+    this.paintGallery(false);
+    if (t.pic !== k || startOver) {
+      if (st.paintTouched) this.paintSave();
+      var tasks = st.tasks.slice(); t = Object.assign({}, t, paintTask(k)); tasks[st.ti] = t;
+      var update = { tasks: tasks, paintTouched: false };
+      if (k === 'blank' || k === 'lesson') update.paintTool = 'brush';
+      if (k === 'lesson') Object.assign(update, { paintLessonStep: 0, paintSel: PAINT_GUIDE_STEPS[0].paint });
+      this.setState(update); this.paintInit(t);
+    }
+    this.paintSay(t);
+  }
+  paintSay(t) {
+    if (!this.state.sound) return;
+    var phase = PAINT_GUIDE_STEPS[this.state.paintLessonStep];
+    var voice = t.pic === 'lesson' ? (phase ? phase.audio : 'paint-lesson-done') : t.audio;
+    if (VOICE[voice]) this.playVoice(voice);
+  }
+  paintGuideAdvance() {
+    var st = this.state, phase = st.paintLessonStep + 1, step = PAINT_GUIDE_STEPS[phase];
+    if (phase <= 2) this.paintGuideOutline(this._p, phase);
+    this.setState({ paintLessonStep: phase, paintTool: step && step.region ? 'fill' : 'brush',
+      paintSel: step ? step.paint : st.paintSel });
+    this.paintSay(st.tasks[st.ti]);
+  }
+  paintGuideDown(pt, pointerId) {
+    var p = this._p, step = PAINT_GUIDE_STEPS[this.state.paintLessonStep], f = paintGuideFrame(p.W, p.H);
+    var u = (pt.x - f.x) / f.scale, v = (pt.y - f.y) / f.scale;
+    if (step.to) {
+      if (Math.hypot(u - step.from[0], v - step.from[1]) <= 100) p.guideDrag = { id: pointerId, progress: 0 };
+      return;
+    }
+    var inside = function (part) { return p.line.isPointInPath(new Path2D(PAINT_GUIDE_HOUSE[part]), u, v); };
+    if (!inside(step.region) || (step.region === 'wall' && ['left', 'right', 'door'].some(inside))) return;
+    this.paintSnap();
+    this.setState({ paintTouched: true });
+    this.paintFlood(step.from[0] * f.scale + f.x, step.from[1] * f.scale + f.y, this.paintHex());
+    this.paintGuideAdvance();
+  }
+  paintGuideTrace(pt) {
+    var p = this._p, drag = p.guideDrag, step = PAINT_GUIDE_STEPS[this.state.paintLessonStep], f = paintGuideFrame(p.W, p.H);
+    var u = (pt.x - f.x) / f.scale, v = (pt.y - f.y) / f.scale, a = step.from, b = step.to;
+    var dx = b[0] - a[0], dy = b[1] - a[1];
+    var t = Math.max(0, Math.min(1, ((u - a[0]) * dx + (v - a[1]) * dy) / (dx * dx + dy * dy)));
+    var x = a[0] + dx * t, y = a[1] + dy * t;
+    if (t <= drag.progress || Math.hypot(u - x, v - y) > 90) return;
+    drag.progress = t;
+    var c = p.x; c.clearRect(0, 0, p.W, p.H); c.lineCap = 'round'; c.strokeStyle = '#8656C8'; c.lineWidth = 12 * f.scale;
+    c.beginPath(); c.moveTo(a[0] * f.scale + f.x, a[1] * f.scale + f.y); c.lineTo(x * f.scale + f.x, y * f.scale + f.y); c.stroke();
+    if (t >= .93) { this.paintGuideStop(); this.paintGuideAdvance(); }
+  }
+  paintGuideStop() {
+    var p = this._p;
+    if (!p || !p.guideDrag) return;
+    p.guideDrag = null; p.x.clearRect(0, 0, p.W, p.H);
   }
   // лист для печати: чёрный контур на белом, всё остальное при печати скрыто
   paintPrint(k) {
@@ -6654,7 +6940,16 @@ class Component extends DCLogic {
     var d = document.getElementById('um-print') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'um-print' })); d.innerHTML = ''; var im = new Image(); im.onload = function () { window.print(); }; im.src = c.toDataURL('image/png'); d.appendChild(im);
   }
   paintHex() { var id = this.state.paintSel || 'red'; return id === 'rainbow' ? '#F2354F' : (PAINT_COLORS.filter(function (c) { return c[0] === id; })[0] || PAINT_COLORS[0])[1]; }
-  paintPick(id) { var tl = this.state.paintTool; this.snd('tap'); this.setState({ paintSel: id, paintTool: tl === 'eraser' || tl === 'tape' || tl === 'sticker' ? 'brush' : tl }); if (this.state.sound && VOICE['learn-color-' + id]) this.playVoice('learn-color-' + id); }
+  paintPick(id) {
+    var tl = this.state.paintTool; this.snd('tap');
+    this.setState({ paintSel: id, paintTool: tl === 'eraser' || tl === 'tape' || tl === 'sticker' ? 'brush' : tl });
+    var learned = 'learn-color-' + (id === 'gray' ? 'grey' : id);
+    if (this.state.sound) this.playVoice(VOICE[learned] ? learned : 'paint-color-' + id);
+  }
+  paintToolSelect(id) {
+    this.snd('tap'); this.setState({ paintTool: id });
+    if (this.state.sound) this.playVoice('paint-tool-' + id);
+  }
   // мелок: цвет с зерном бумаги, как воск
   paintGrain(hex) {
     var p = this._p, key = 'g' + hex; if (p.pats[key]) return p.pats[key];
@@ -6663,10 +6958,12 @@ class Component extends DCLogic {
     return (p.pats[key] = p.x.createPattern(c, 'repeat'));
   }
   paintXY(e) { var p = this._p, el = document.querySelector('.um-pline'); if (!el || !p) return null; var b = el.getBoundingClientRect(); return { x: (e.clientX - b.left) / b.width * p.W, y: (e.clientY - b.top) / b.height * p.H }; }
-  paintSnap() { var p = this._p, s = document.createElement('canvas'); s.width = p.W; s.height = p.H; s.getContext('2d').drawImage(p.pc, 0, 0); p.undo.push(s); if (p.undo.length > 8) p.undo.shift(); p.saved = false; }
+  paintSnap() { var p = this._p, s = document.createElement('canvas'); if (p.flood) p.flood(); s.width = p.W; s.height = p.H; s.getContext('2d').drawImage(p.pc, 0, 0); p.undo.push(s); if (p.undo.length > 8) p.undo.shift(); p.saved = false; }
   paintDown(e) {
     var p = this._p, st = this.state, t = st.tasks && st.tasks[st.ti]; if (!p || !t || t.mode !== 'paint' || st.paintDone || this._ps) return;
-    var pt = this.paintXY(e), tool = st.paintTool || 'fill', hex = this.paintHex(), sz = st.paintSize == null ? 1 : st.paintSize; if (!pt) return; this.paintSnap();
+    var pt = this.paintXY(e); if (!pt || st.paintGal) return;
+    if (t.pic === 'lesson' && PAINT_GUIDE_STEPS[st.paintLessonStep]) { this.paintGuideDown(pt, e.pointerId); return; }
+    var tool = st.paintTool || 'fill', hex = this.paintHex(), sz = st.paintSize == null ? 1 : st.paintSize; this.paintSnap();
     if (!st.paintTouched) this.setState({ paintTouched: true });
     if (tool === 'fill') { this.paintFlood(pt.x, pt.y, hex); return; }
     var w = PAINT_SIZES[sz][0] * (tool === 'pencil' ? .5 : tool === 'roller' ? 2.4 : tool === 'tape' ? 1.9 : 1);
@@ -6712,18 +7009,21 @@ class Component extends DCLogic {
     if (cnt < W * H * .2) { t.globalCompositeOperation = 'source-atop'; var R = Math.max(bw, bh), g = t.createRadialGradient(bw * .34, bh * .28, 0, bw * .34, bh * .28, R * .62); g.addColorStop(0, 'rgba(255,255,255,.5)'); g.addColorStop(.45, 'rgba(255,255,255,.08)'); g.addColorStop(1, 'rgba(255,255,255,0)'); t.fillStyle = g; t.fillRect(0, 0, bw, bh); var d2 = t.createLinearGradient(0, bh * .45, 0, bh); d2.addColorStop(0, 'rgba(20,20,60,0)'); d2.addColorStop(1, 'rgba(20,20,60,.16)'); t.fillStyle = d2; t.fillRect(0, 0, bw, bh); }
     // краска растекается от места нажатия
     var c = p.x, t0 = Date.now(), far = Math.hypot(Math.max(px - x0, x1 - px), Math.max(py - y0, y1 - py)) + 8; this.snd('tap');
-    var step = function () { if (self._p !== p) return; var u = Math.min(1, (Date.now() - t0) / 260); c.save(); c.beginPath(); c.arc(px, py, far * (1 - (1 - u) * (1 - u)), 0, 6.3); c.clip(); c.drawImage(tmp, x0, y0); c.restore(); if (u < 1) setTimeout(step, 16); };
+    var finish = function () { if (p.flood !== finish) return; p.flood = null; c.drawImage(tmp, x0, y0); };
+    p.flood = finish;
+    var step = function () { if (self._p !== p || p.flood !== finish) return; var u = (Date.now() - t0) / 260; if (u >= 1) { finish(); return; } c.save(); c.beginPath(); c.arc(px, py, far * (1 - (1 - u) * (1 - u)), 0, 6.3); c.clip(); c.drawImage(tmp, x0, y0); c.restore(); setTimeout(step, 16); };
     step();
   }
-  paintUndo() { var p = this._p; if (!p || !p.undo.length) return; this.snd('tap'); var s = p.undo.pop(), c = p.x; c.clearRect(0, 0, p.W, p.H); c.drawImage(s, 0, 0); }
+  paintUndo() { var p = this._p; if (!p || !p.undo.length) return; this.snd('tap'); p.flood = null; var s = p.undo.pop(), c = p.x; c.clearRect(0, 0, p.W, p.H); c.drawImage(s, 0, 0); p.saved = false; }
   paintClear() { var p = this._p; if (!p) return; this.snd('tap'); this.paintSnap(); p.x.clearRect(0, 0, p.W, p.H); }
   // рисунок сохраняется на этом устройстве и виден в профиле, наружу ничего не уходит
   paintSave() {
     var p = this._p; if (!p || p.saved || !this.state.paintTouched) return false; var k = 640 / Math.max(p.W, p.H), c = document.createElement('canvas'); c.width = Math.round(p.W * k); c.height = Math.round(p.H * k);
+    if (p.flood) p.flood();
     var x = c.getContext('2d'); x.fillStyle = '#FFFFFF'; x.fillRect(0, 0, c.width, c.height); x.drawImage(p.pc, 0, 0, c.width, c.height); x.drawImage(p.ln, 0, 0, c.width, c.height);
-    var h = holderOf(this.state.db), a = loadArt(); a.unshift({ u: h.uid, d: c.toDataURL('image/jpeg', .78) }); p.saved = saveArtList(a.slice(0, 18)); this._artList = null; return true;
+    var h = holderOf(this.state.db), a = loadArt(); a.unshift({ u: h.uid, d: c.toDataURL('image/jpeg', .78) }); p.saved = saveArtList(a.slice(0, 18)); this._artList = null; return p.saved;
   }
-  paintPhoto() { var self = this; this.paintSave(); this.snd('ok'); this.setState({ paintFlash: true }); setTimeout(function () { self.setState({ paintFlash: false }); }, 460); }
+  paintPhoto() { var self = this; if (!this.paintSave()) return; this.snd('ok'); if (this.state.sound) this.playVoice('paint-saved'); this.setState({ paintFlash: true }); setTimeout(function () { self.setState({ paintFlash: false }); }, 460); }
   paintWin() {
     var self = this, t = this.state.tasks[this.state.ti], praise = this.newPraise(), said = this.sayFeedback(PRAISE_VOICE, praise); this.paintSave(); this.snd('reward'); this.burst(); this.setState({ paintDone: true, solved: true });
     this.later(function () { if (self.state.tasks[self.state.ti] === t && self.state.paintDone) self.nextTask(); }, this.fbWait(2200, said));
@@ -6741,8 +7041,15 @@ class Component extends DCLogic {
     var setHot = function (w) { if (hot === w) return; if (hot) hot.classList.remove('um-wagon-hot'); hot = w; if (hot) hot.classList.add('um-wagon-hot'); };
     var flyTo = function (g, x, y, sc, then) { g.style.transition = 'transform .22s ease-in'; g.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0) scale(' + sc + ')'; setTimeout(function () { if (g.parentNode) g.parentNode.removeChild(g); then(); }, 220); };
     document.addEventListener('pointerdown', function (e) { if (e.target && e.target.classList && e.target.classList.contains('um-pline')) self.paintDown(e); });
-    document.addEventListener('pointermove', function (e) { var s = self._ps; if (!s || s.id !== e.pointerId) return; var pt = self.paintXY(e); if (pt) self.paintSeg(pt.x, pt.y); });
-    var pEnd = function (e) { if (self._ps && self._ps.id === e.pointerId) self._ps = null; }; document.addEventListener('pointerup', pEnd); document.addEventListener('pointercancel', pEnd);
+    document.addEventListener('pointermove', function (e) {
+      var guide = self._p && self._p.guideDrag;
+      if (guide && guide.id === e.pointerId) { var aim = self.paintXY(e); if (aim) self.paintGuideTrace(aim); return; }
+      var s = self._ps; if (!s || s.id !== e.pointerId) return; var pt = self.paintXY(e); if (pt) self.paintSeg(pt.x, pt.y);
+    });
+    var pEnd = function (e) {
+      if (self._p && self._p.guideDrag && self._p.guideDrag.id === e.pointerId) self.paintGuideStop();
+      if (self._ps && self._ps.id === e.pointerId) self._ps = null;
+    }; document.addEventListener('pointerup', pEnd); document.addEventListener('pointercancel', pEnd);
     document.addEventListener('pointerdown', function (e) {
       var el = e.target && e.target.closest ? e.target.closest('[data-tri]') : null; if (!el || el.disabled) return;
       drag = { el: el, i: +el.getAttribute('data-tri'), x: e.clientX, y: e.clientY, id: e.pointerId, moved: false, g: null };
@@ -7118,12 +7425,39 @@ class Component extends DCLogic {
       if (game.isPaint) {
         var psel = st.paintSel || 'red', ptool = st.paintTool || 'fill', psz = st.paintSize == null ? 1 : st.paintSize, dims = st.paintDims || [1024, 768]; game.secCls = 'um-sec-paint'; game.pwCls = st.paintDone ? 'um-pw-win' : ''; game.nextCls = st.paintTouched ? '' : 'um-off'; game.flashCls = st.paintFlash ? 'um-on' : '';
         game.pw = dims[0]; game.ph = dims[1]; game.pAspect = dims[0] + ' / ' + dims[1];
+        var lesson = t.pic === 'lesson' && !st.paintDone, phase = st.paintLessonStep, guide = lesson && PAINT_GUIDE_STEPS[phase];
+        game.guideLock = !!guide; game.guideStep = lesson ? phase : '';
+        game.guideCls = lesson && !st.paintGal ? 'um-on' : '';
+        game.guideMessage = guide ? guide.message : 'Домик готов! Добавь свои детали.';
+        if (guide) {
+          game.pwCls += ' um-pw-learning';
+          game.guideColor = PAINT_COLORS.find(function (c) { return c[0] === guide.paint; })[1];
+          game.guideHand = st.paintGal ? '' : guide.to ? 'um-on' : 'um-on um-tap';
+          var f = paintGuideFrame(dims[0], dims[1]);
+          var positions = [guide.from, guide.to || guide.from];
+          game.guideStyle = positions.map(function (p, i) {
+            return '--g-x' + i + ':' + (100 * (f.x + p[0] * f.scale) / dims[0]) + '%;--g-y' + i + ':' + (100 * (f.y + p[1] * f.scale) / dims[1]) + '%';
+          }).join(';');
+        }
         game.paintNext = function () { if (self.state.paintDone) { self.snd('tap'); self.nextTask(); } else if (self.state.paintTouched) self.paintWin(); }; game.paintUndo = function () { self.paintUndo(); }; game.paintClear = function () { self.paintClear(); }; game.paintPhoto = function () { self.paintPhoto(); }; game.paintExit = function () { game.backGo(); };
         game.selHex = psel === 'rainbow' ? '#9F4CED' : (PAINT_COLORS.filter(function (c) { return c[0] === psel; })[0] || PAINT_COLORS[0])[1]; game.sizeDot = PAINT_SIZES[psz][1]; game.sizeGo = function () { self.snd('tap'); self.setState({ paintSize: (psz + 1) % 3 }); };
         game.palette = PAINT_COLORS.map(function (c) { return { st: '--c: ' + c[1], cls: '', img: '', aria: c[2], on: c[0] === psel ? 'true' : 'false', pick: function () { self.paintPick(c[0]); } }; }).concat([{ st: '', cls: 'um-rb', img: '', aria: 'Радуга', on: psel === 'rainbow' ? 'true' : 'false', pick: function () { self.paintPick('rainbow'); } }]);
-        game.tools = PAINT_TOOLS.map(function (k) { return { img: k[2], aria: k[1], on: k[0] === ptool ? 'true' : 'false', pick: function () { self.snd('tap'); self.setState({ paintTool: k[0] }); } }; });
-        game.galCls = st.paintGal && !st.paintDone ? 'um-on' : ''; game.galClose = function () { self.snd('tap'); self.setState({ paintGal: false }); };
-        game.gal = st.paintGal ? (function () { var cur = (TOPICS.paint[st.level ? st.level.n - 1 : 0] || TOPICS.paint[3]).kinds, all = TOPICS.paint[3].kinds; return cur.concat(all.filter(function (k) { return cur.indexOf(k) < 0; })); })().filter(function (k) { return PAINT_THUMBS[k]; }).map(function (k) { return { img: PAINT_THUMBS[k], aria: PAINT[k], pick: function () { self.paintChoose(k); } }; }) : [];
+        game.tools = PAINT_TOOLS.map(function (k) { return { img: k[2], aria: k[1], on: k[0] === ptool ? 'true' : 'false', pick: function () { self.paintToolSelect(k[0]); } }; });
+        var picking = st.paintGal && !st.paintDone;
+        game.galCls = picking ? 'um-on' : ''; game.galOff = st.paintDone;
+        game.galOpen = function () { self.paintGallery(true); };
+        game.galClose = function () { self.paintChoose(t.pic); };
+        game.galBlank = function () { self.paintChoose('blank', true); };
+        game.galLesson = function () { self.paintChoose('lesson', true); };
+        var group = PAINT_GALLERY.find(function (g) { return g.id === st.paintGroup; });
+        game.galFilters = picking ? [{ id: 'all', title: 'Все' }, { id: 'new', title: 'Новые' }].concat(PAINT_GALLERY).map(function (g) {
+          return { label: g.title, on: g.id === st.paintGroup ? 'true' : 'false', pick: function () { self.paintGalleryFilter(g.id); } };
+        }) : [];
+        var drawings = group ? Object.keys(group.items) : st.paintGroup === 'new' ? PAINT_NEW : PAINT_ORDER;
+        game.gal = picking ? drawings.filter(function (k) { return PAINT_THUMBS[k]; }).map(function (k) {
+          return { id: k, img: PAINT_THUMBS[k], label: PAINT_LABELS[k], on: k === t.pic ? 'true' : 'false', pick: function () { self.paintChoose(k); } };
+        }) : [];
+        game.galWaiting = picking && !game.gal.length ? (st.thumbsError ? 'Рисунки пока не загрузились' : 'Загружаем рисунки…') : '';
         var ppat = st.paintPat || 'zig', pstk = st.paintStk || PAINT_STICKERS[0];
         game.swatches = ptool === 'tape' ? PAINT_PATS.map(function (k) { var c = paintTile(k[0]); return { st: c ? 'background-image: url(' + (c._u || (c._u = c.toDataURL())) + ')' : '', cls: 'um-pat', img: '', aria: k[1], on: k[0] === ppat ? 'true' : 'false', pick: function () { self.snd('tap'); self.setState({ paintPat: k[0] }); } }; })
           : ptool === 'sticker' ? PAINT_STICKERS.map(function (id) { return { st: '', cls: 'um-plain', img: 'paint/st/' + id + '.png', aria: 'Наклейка', on: id === pstk ? 'true' : 'false', pick: function () { self.snd('tap'); self.paintStickerImg(id); self.setState({ paintStk: id }); } }; }) : game.palette;
