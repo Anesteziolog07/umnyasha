@@ -13,6 +13,7 @@ function photo(poem) {
   img.src = 'photos/' + (poem.photo || poem.id + '.jpg');
   img.alt = '';
   img.decoding = 'async';
+  img.toggleAttribute('data-full', Boolean(poem.fullPhoto));
   return img;
 }
 function button(label, action) {
@@ -89,7 +90,7 @@ $('listen').addEventListener('click', async () => {
   const poem=current;
   if (!audio.hasAttribute('src')) {
     const revision = poem.audioRevision ? '?v=' + encodeURIComponent(poem.audioRevision) : '';
-    audio.src = 'audio/' + poem.id + '.mp3' + revision;
+    audio.src = 'audio/' + (poem.audio || poem.id + '.mp3') + revision;
   }
   $('status').textContent = '';
   try { await audio.play(); }
