@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<script>if (window.caches) caches.keys().then(function (k) { k.forEach(function (n) { if (n !== 'umnyasha-68be5f9a9b0b') caches.delete(n); }); });</script>
+<script>if (window.caches) caches.keys().then(function (k) { k.forEach(function (n) { if (n !== 'umnyasha-b657047e6cd2') caches.delete(n); }); });</script>
 <style>
 /* заставка при запуске (как экран загрузки в детских приложениях): лучи, объёмные буквы, летающие фигурки */
 #boot{position:fixed;inset:0;z-index:1000;overflow:hidden;background:linear-gradient(180deg,#46B9FF 0%,#8EDCFF 38%,#D8F7FF 66%);transition:opacity .6s ease,transform .6s ease;cursor:pointer}
@@ -599,9 +599,6 @@ main{animation:um-scr .28s ease}
 .um-pgal-mode{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:3px 4px;border:0;border-radius:13px;background:#E6F2FF;color:#23486D;font:inherit;font-size:clamp(12px,3.8vw,15px);font-weight:900;line-height:1.15;cursor:pointer}
 .um-pgal-mode:last-child{background:#F1E8FF;color:#563C86}
 .um-pgal-mode img{width:24px;height:24px;flex:none;object-fit:contain;pointer-events:none}
-.um-pgal-filters{display:flex;flex-wrap:wrap;gap:6px;flex:none}
-.um-pgal-filter{min-height:40px;padding:5px 10px;border:1px solid #DCE7F7;border-radius:14px;background:#FFFFFF;color:#28476D;font:inherit;font-size:13px;font-weight:850;cursor:pointer}
-.um-pgal-filter[aria-pressed="true"]{border-color:#225F9C;background:#225F9C;color:#FFFFFF}
 .um-pgal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:max-content;align-content:start;gap:8px;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;padding:2px 2px 6px}
 .um-pgal-card{display:flex;flex-direction:column;align-self:start;min-width:0;padding:4px;border:2px solid #DFE8F7;border-radius:15px;background:#FFFFFF;color:#1E2A4A;font:inherit;cursor:pointer}
 .um-pgal-card[aria-current="true"]{border-color:#225F9C;background:#E6F2FF}
@@ -1994,7 +1991,6 @@ window.__clouds(document.querySelectorAll('#boot .bt-sky svg, #um-scene .bt-sky 
       <button type="button" class="press um-pgal-mode" onClick="{{game.galBlank}}"><img src="items/pencil-yellow.svg" alt="">Чистый лист</button>
       <button type="button" class="press um-pgal-mode" onClick="{{game.galLesson}}"><img src="items/paintbrush-art.svg" alt="">Учимся рисовать</button>
     </div>
-    <div class="um-pgal-filters" role="group" aria-label="Темы рисунков"><sc-for list="{{game.galFilters}}" as="f" hint-placeholder-count="0"><button type="button" class="press um-pgal-filter" onClick="{{f.pick}}" aria-pressed="{{f.on}}">{{f.label}}</button></sc-for></div>
     <div class="um-pgal-grid"><sc-if value="{{game.galWaiting}}" hint-placeholder-val="{{ false }}"><p class="um-pgal-wait" aria-live="polite">{{game.galWaiting}}</p></sc-if>
       <sc-for list="{{game.gal}}" as="k" hint-placeholder-count="0"><button type="button" class="press um-pgal-card" onClick="{{k.pick}}" aria-current="{{k.on}}" data-paint-pick="{{k.id}}"><img src="{{k.img}}" alt="" draggable="false" width="320" height="240"><span class="um-pgal-caption">{{k.label}}</span></button></sc-for>
     </div>
@@ -3184,17 +3180,17 @@ var PAINT = { apple: 'яблоко', pear: 'грушу', strawberry: 'клубн
   balloon: 'шарик', flower: 'цветок', tulip: 'тюльпан', umbrella: 'зонтик', gift: 'подарок', boot: 'сапожок', tree: 'дерево', house: 'домик',
   car: 'машинку', bus: 'автобус', taxi: 'такси', tractor: 'трактор', firetruck: 'пожарную машину', truck: 'грузовик', helicopter: 'вертолёт', rocket: 'ракету', boat: 'кораблик',
   pumpkin: 'тыкву', acorn: 'жёлудь', kite: 'воздушного змея', 'spinning-top': 'юлу', 'beach-bucket': 'ведёрко', 'toy-blocks': 'кубики', backpack: 'рюкзак',
-  locomotive: 'паровоз', airplane: 'самолёт', submarine: 'подводную лодку', bicycle: 'велосипед', excavator: 'экскаватор',
+  locomotive: 'паровоз', airplane: 'самолёт', submarine: 'подводную лодку', excavator: 'экскаватор',
   'maple-leaf': 'клёновый лист', shell: 'ракушку', rainbow: 'радугу', mountains: 'горы', snowflake: 'снежинку' };
 var PAINT_GALLERY = [
-  { id: 'plants', title: 'Еда и цветы', items: { flower: 'Цветок', tulip: 'Тюльпан', apple: 'Яблоко', pear: 'Груша', cherry: 'Вишня', strawberry: 'Клубника', carrot: 'Морковка', pumpkin: 'Тыква', watermelon: 'Арбуз', lemon: 'Лимон' } },
-  { id: 'toys', title: 'Игрушки и дом', items: { balloon: 'Шарик', umbrella: 'Зонтик', gift: 'Подарок', house: 'Домик', kite: 'Воздушный змей', 'spinning-top': 'Юла', 'beach-bucket': 'Ведёрко', 'toy-blocks': 'Кубики', backpack: 'Рюкзак' } },
-  { id: 'wheels', title: 'Транспорт', items: { car: 'Машинка', bus: 'Автобус', truck: 'Грузовик', tractor: 'Трактор', helicopter: 'Вертолёт', rocket: 'Ракета', boat: 'Кораблик', locomotive: 'Паровоз', airplane: 'Самолёт', submarine: 'Подводная лодка', bicycle: 'Велосипед', excavator: 'Экскаватор' } },
-  { id: 'nature', title: 'Природа', items: { tree: 'Дерево', mushroom: 'Грибок', acorn: 'Жёлудь', 'maple-leaf': 'Клёновый лист', shell: 'Ракушка', rainbow: 'Радуга', mountains: 'Горы', snowflake: 'Снежинка' } }
+  { title: 'Еда и цветы', items: { flower: 'Цветок', tulip: 'Тюльпан', apple: 'Яблоко', pear: 'Груша', cherry: 'Вишня', strawberry: 'Клубника', carrot: 'Морковка', pumpkin: 'Тыква', watermelon: 'Арбуз', lemon: 'Лимон' } },
+  { title: 'Игрушки и дом', items: { balloon: 'Шарик', umbrella: 'Зонтик', gift: 'Подарок', house: 'Домик', kite: 'Воздушный змей', 'spinning-top': 'Юла', 'beach-bucket': 'Ведёрко', 'toy-blocks': 'Кубики', backpack: 'Рюкзак' } },
+  { title: 'Транспорт', items: { car: 'Машинка', bus: 'Автобус', truck: 'Грузовик', tractor: 'Трактор', helicopter: 'Вертолёт', rocket: 'Ракета', boat: 'Кораблик', locomotive: 'Паровоз', airplane: 'Самолёт', submarine: 'Подводная лодка', excavator: 'Экскаватор' } },
+  { title: 'Природа', items: { tree: 'Дерево', mushroom: 'Грибок', acorn: 'Жёлудь', 'maple-leaf': 'Клёновый лист', shell: 'Ракушка', rainbow: 'Радуга', mountains: 'Горы', snowflake: 'Снежинка' } }
 ];
 var PAINT_LABELS = Object.assign({}, ...PAINT_GALLERY.map(function (g) { return g.items; }));
 var PAINT_NEW = ['kite', 'locomotive', 'carrot', 'rainbow', 'excavator', 'snowflake', 'pumpkin', 'spinning-top', 'airplane', 'watermelon',
-  'shell', 'beach-bucket', 'submarine', 'lemon', 'maple-leaf', 'toy-blocks', 'bicycle', 'acorn', 'mountains', 'backpack'];
+  'shell', 'beach-bucket', 'submarine', 'lemon', 'maple-leaf', 'toy-blocks', 'acorn', 'mountains', 'backpack'];
 var PAINT_ORDER = PAINT_NEW.concat(Object.keys(PAINT_LABELS).filter(function (k) { return PAINT_NEW.indexOf(k) < 0; }));
 var PAINT_GUIDE_HOUSE = {
   roof: 'M165 480L500 205L835 480Z', wall: 'M223 480H777V815H223Z',
@@ -3220,6 +3216,7 @@ var PAINT_TOOLS = [['fill', 'Ведёрко', 'items/bucket-blue.svg'], ['brush'
 var PAINT_STICKERS = ['ball-red', 'star-yellow', 'flower-red', 'tulip-purple', 'balloon-blue', 'gift-green', 'car-red', 'rocket-red', 'boat-white', 'sun-yellow', 'cloud-white', 'apple-red', 'strawberry-red', 'lollipop-orange', 'candy-purple', 'umbrella-purple'];
 var PAINT_PATS = [['zig', 'Зигзаг'], ['cloud', 'Облачка'], ['dots', 'Горошек'], ['heart', 'Сердечки'], ['stripe', 'Полоски'], ['check', 'Клетка'], ['wave', 'Волны'], ['flower', 'Цветочки']];
 var PAINT_TILES = {}, PAINT_THUMBS = {};
+var PAINT_GLITTER_SOUND = 'sfx/paint-glitter-stroke.wav';
 // живые реакции 14.11: правильный ответ — предмет подпрыгивает и разлетаются звёздочки, ошибка — мягко качается, конец игры — салют из бусин.
 // Всё рисуется в отдельном слое поверх страницы и ничего не меняет в разметке игры
 var FX_BEADS = ['splash/bead-0-3fc93128.png', 'splash/bead-1-57e5ddee.png', 'splash/bead-2-0dc5a138.png', 'splash/bead-3-90eed79f.png', 'splash/bead-4-c8a3ab9a.png', 'splash/bead-5-6dcd2bf3.png'];
@@ -3664,7 +3661,6 @@ Object.assign(VOICE, {
   'paint-locomotive': 'voice/paint-locomotive.mp3',
   'paint-airplane': 'voice/paint-airplane.mp3',
   'paint-submarine': 'voice/paint-submarine.mp3',
-  'paint-bicycle': 'voice/paint-bicycle.mp3',
   'paint-excavator': 'voice/paint-excavator.mp3',
   'paint-maple-leaf': 'voice/paint-maple-leaf.mp3',
   'paint-shell': 'voice/paint-shell.mp3',
@@ -6135,7 +6131,7 @@ var BACK = tx('?', { bg: 'transparent', fg: '#FFFFFF', fs: 38, size: 48 });
 function starRow(n, size) { return [0, 1, 2].map(function (i) { return { fill: i < n ? '#FFB400' : '#E6EAF5', stroke: i < n ? '#E09A00' : '#D3D9EA', size: size }; }); }
 function loadStore() { try { var raw = window.localStorage.getItem(STORE_KEY); return raw ? JSON.parse(raw) || {} : {}; } catch (e) { return {}; } }
 function saveStore(data) { try { window.localStorage.setItem(STORE_KEY, JSON.stringify(data)); } catch (e) {} }
-function fresh() { return { pfTab: '', paintGal: true, paintGroup: 'all', memoOpen: false, wrong: {}, solved: false, done: {}, step: 0, flash: -1, up: [], matched: {}, lock: false, fb: null, tr: {}, trSel: -1, trBad: -1, trBadW: -1, trGo: false, fin: null, finBad: null, finLock: false, topicSheet: false, paintDone: false, paintTouched: false, resumeG: '' }; }
+function fresh() { return { pfTab: '', paintGal: true, memoOpen: false, wrong: {}, solved: false, done: {}, step: 0, flash: -1, up: [], matched: {}, lock: false, fb: null, tr: {}, trSel: -1, trBad: -1, trBadW: -1, trGo: false, fin: null, finBad: null, finLock: false, topicSheet: false, paintDone: false, paintTouched: false, resumeG: '' }; }
 
 // SFX-BEGIN: звуки синтезируются здесь; выбраны на странице прослушки «Звуки Умняши» (2026-10-26)
 // нажатие — «Камешек», верно — «Две нотки», ошибка — «Тук-тук», звезда — «Три нотки вверх», победа — «Хрустальная лесенка»
@@ -6369,7 +6365,7 @@ class Component extends DCLogic {
   componentWillUnmount() { if (this._deco) clearInterval(this._deco); if (this._rest) clearInterval(this._rest); this.clearTimers(); this.stopSpeech(); if (this.ac) { try { this.ac.close(); } catch (e) {} } }
 
   later(fn, ms) { this._t = this._t || []; this._t.push(setTimeout(fn, ms)); }
-  clearTimers() { (this._t || []).forEach(function (id) { clearTimeout(id); }); this._t = []; }
+  clearTimers() { (this._t || []).forEach(function (id) { clearTimeout(id); }); this._t = []; this.paintGlitterStop(); }
   // сохраняет прогресс текущего игрока (ребёнка или игры без входа) и звук
   persist(patch) {
     var s = Object.assign({}, this.state, patch || {}); if (!s.db) return;
@@ -6505,7 +6501,7 @@ class Component extends DCLogic {
   onbDone() { var a = this.state.onbAge; if (!a) return; this.pickAge(a <= 4 ? '3-4' : '5-6'); }
   pickAge(id) { this.snd('tap'); this.setState({ age: id, cat: 'all', agePick: false }); this.persist({ age: id }); this.top(); }
   toggleSound() {
-    var sound = !this.state.sound; if (!sound) this.stopSpeech();
+    var sound = !this.state.sound; if (!sound) { this.stopSpeech(); this.paintGlitterStop(); }
     this.setState({ sound: sound }); this.persist({ sound: sound }); if (sound) this.snd('tap', 0, true);
   }
   // страница игры: карта уроков
@@ -6736,6 +6732,7 @@ class Component extends DCLogic {
   // раскраска как в детских приложениях: лист на весь экран, краска ложится куда угодно, чёрный контур всегда сверху. Ведёрко заливает область внутри контура
   paintInit(t) {
     if (typeof Image === 'undefined' || typeof document === 'undefined' || !document.createElement) return;
+    this.paintGlitterStop();
     var self = this, tok = this._pt = (this._pt || 0) + 1; this._p = null; this.paintThumbs();
     if (this.state.paintGal) this.paintGalleryFocus('.um-pgal-close');
     if (!this._artP) this._artP = paintArtLoad();
@@ -6862,13 +6859,8 @@ class Component extends DCLogic {
   }
   paintGallery(open) {
     this.snd('tap'); this.setState({ paintGal: open });
-    if (open) { this.paintGuideStop(); this.paintThumbs(); if (this.state.sound) this.playVoice('paint-gallery'); }
+    if (open) { this.paintGlitterStop(); this.paintGuideStop(); this.paintThumbs(); if (this.state.sound) this.playVoice('paint-gallery'); }
     this.paintGalleryFocus(open ? '.um-pgal-close' : '.um-pw-b-gallery');
-  }
-  paintGalleryFilter(id) {
-    this.setState({ paintGroup: id });
-    var grid = document.querySelector('.um-pgal-grid');
-    if (grid) grid.scrollTop = 0;
   }
   paintGalleryKey(e, dialog) {
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); this.paintChoose(this.state.tasks[this.state.ti].pic); return; }
@@ -6948,7 +6940,36 @@ class Component extends DCLogic {
   }
   paintToolSelect(id) {
     this.snd('tap'); this.setState({ paintTool: id });
-    if (this.state.sound) this.playVoice('paint-tool-' + id);
+    if (id !== 'glitter') this.paintGlitterStop();
+    if (this.state.sound) {
+      this.playVoice('paint-tool-' + id);
+      if (id === 'glitter' && this.ac) this.voiceBuf(PAINT_GLITTER_SOUND).catch(function () {});
+    }
+  }
+  paintGlitterMove(stroke) {
+    if (!this.state.sound || document.hidden) return;
+    var self = this, audio = this.ensureAudio(); if (!audio) return;
+    clearTimeout(this._glitterIdle);
+    this._glitterIdle = setTimeout(function () { self.paintGlitterStop(); }, 95);
+    if (this._glitterStroke) return;
+    var effect = this._glitterStroke = { stroke: stroke };
+    this.voiceBuf(PAINT_GLITTER_SOUND).then(function (buffer) {
+      if (self._glitterStroke !== effect || self._ps !== stroke || !self.state.sound || document.hidden) return;
+      var source = audio.createBufferSource(), gain = audio.createGain(), now = audio.currentTime;
+      source.buffer = buffer; source.loop = true;
+      gain.gain.setValueAtTime(0, now); gain.gain.linearRampToValueAtTime(.38, now + .025);
+      source.connect(gain); gain.connect(audio.destination);
+      source.onended = function () { source.disconnect(); gain.disconnect(); };
+      effect.source = source; effect.gain = gain; effect.audio = audio; source.start(now);
+    }).catch(function () { if (self._glitterStroke === effect) self.paintGlitterStop(); });
+  }
+  paintGlitterStop() {
+    clearTimeout(this._glitterIdle);
+    var effect = this._glitterStroke; this._glitterStroke = null;
+    if (!effect || !effect.source) return;
+    var now = effect.audio.currentTime, gain = effect.gain.gain;
+    gain.cancelScheduledValues(now); gain.setValueAtTime(gain.value, now);
+    gain.linearRampToValueAtTime(0, now + .025); effect.source.stop(now + .03);
   }
   // мелок: цвет с зерном бумаги, как воск
   paintGrain(hex) {
@@ -6975,6 +6996,7 @@ class Component extends DCLogic {
   paintStickerImg(id) { var c = this._stk || (this._stk = {}); if (!c[id]) { c[id] = new Image(); c[id].src = 'paint/st/' + id + '.png'; } return c[id]; }
   paintSeg(x, y) {
     var s = this._ps, p = this._p, c = p.x; if (!s) return;
+    if (s.tool === 'glitter' && Math.hypot(x - s.x, y - s.y) > 1.4) this.paintGlitterMove(s);
     if (s.tool === 'sticker') { if (Math.hypot(x - s.sx, y - s.sy) < s.st * 1.05) return; s.sx = x; s.sy = y; var im = s.im, z = s.st, put = function () { c.drawImage(im, x - z / 2, y - z / 2, z, z); }; if (im.complete && im.naturalWidth) put(); else im.addEventListener('load', put, { once: true }); this.snd('tap'); return; }
     c.save(); c.lineCap = s.tool === 'roller' ? 'butt' : 'round'; c.lineJoin = 'round'; c.lineWidth = s.w; c.globalCompositeOperation = s.tool === 'eraser' ? 'destination-out' : 'source-over';
     c.strokeStyle = s.tool === 'eraser' ? '#000000' : s.pat ? s.pat : s.rb ? 'hsl(' + (p.hue = (p.hue + 4) % 360) + ',92%,58%)' : s.tool === 'crayon' ? this.paintGrain(s.hex) : s.hex;
@@ -7048,8 +7070,9 @@ class Component extends DCLogic {
     });
     var pEnd = function (e) {
       if (self._p && self._p.guideDrag && self._p.guideDrag.id === e.pointerId) self.paintGuideStop();
-      if (self._ps && self._ps.id === e.pointerId) self._ps = null;
+      if (self._ps && self._ps.id === e.pointerId) { self._ps = null; self.paintGlitterStop(); }
     }; document.addEventListener('pointerup', pEnd); document.addEventListener('pointercancel', pEnd);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) self.paintGlitterStop(); });
     document.addEventListener('pointerdown', function (e) {
       var el = e.target && e.target.closest ? e.target.closest('[data-tri]') : null; if (!el || el.disabled) return;
       drag = { el: el, i: +el.getAttribute('data-tri'), x: e.clientX, y: e.clientY, id: e.pointerId, moved: false, g: null };
@@ -7449,12 +7472,7 @@ class Component extends DCLogic {
         game.galClose = function () { self.paintChoose(t.pic); };
         game.galBlank = function () { self.paintChoose('blank', true); };
         game.galLesson = function () { self.paintChoose('lesson', true); };
-        var group = PAINT_GALLERY.find(function (g) { return g.id === st.paintGroup; });
-        game.galFilters = picking ? [{ id: 'all', title: 'Все' }, { id: 'new', title: 'Новые' }].concat(PAINT_GALLERY).map(function (g) {
-          return { label: g.title, on: g.id === st.paintGroup ? 'true' : 'false', pick: function () { self.paintGalleryFilter(g.id); } };
-        }) : [];
-        var drawings = group ? Object.keys(group.items) : st.paintGroup === 'new' ? PAINT_NEW : PAINT_ORDER;
-        game.gal = picking ? drawings.filter(function (k) { return PAINT_THUMBS[k]; }).map(function (k) {
+        game.gal = picking ? PAINT_ORDER.filter(function (k) { return PAINT_THUMBS[k]; }).map(function (k) {
           return { id: k, img: PAINT_THUMBS[k], label: PAINT_LABELS[k], on: k === t.pic ? 'true' : 'false', pick: function () { self.paintChoose(k); } };
         }) : [];
         game.galWaiting = picking && !game.gal.length ? (st.thumbsError ? 'Рисунки пока не загрузились' : 'Загружаем рисунки…') : '';
