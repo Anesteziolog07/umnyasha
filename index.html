@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<script>if (window.caches) caches.keys().then(function (k) { k.forEach(function (n) { if (n !== 'umnyasha-b657047e6cd2') caches.delete(n); }); });</script>
+<script>if (window.caches) caches.keys().then(function (k) { k.forEach(function (n) { if (n !== 'umnyasha-aff469472557') caches.delete(n); }); });</script>
 <style>
 /* заставка при запуске (как экран загрузки в детских приложениях): лучи, объёмные буквы, летающие фигурки */
 #boot{position:fixed;inset:0;z-index:1000;overflow:hidden;background:linear-gradient(180deg,#46B9FF 0%,#8EDCFF 38%,#D8F7FF 66%);transition:opacity .6s ease,transform .6s ease;cursor:pointer}
@@ -477,6 +477,19 @@ html.um-hseen .um-hsec .um-h-pic::after{animation:um-shine 9s ease-in-out calc(3
 .um-home-veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.28) 30%,rgba(255,255,255,.42) 100%)}
 .um-me{min-height:50px;padding:3px 12px 3px 4px;border-radius:999px;box-shadow:0 6px 16px -8px rgba(60,40,150,.45)}
 @media (max-width: 520px){.um-hsec .um-h{--g:12px}.um-hsec .um-h-t{padding:5px;border-radius:22px}.um-hsec .um-h-img{border-radius:17px}}
+.um-h-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 8px 8px}
+.um-h-nav h2{margin:0;color:#1E2A4A;font-size:clamp(22px,6vw,32px);font-weight:900;line-height:1.05}
+.um-h-arrows{display:flex;gap:8px;align-items:center}
+.um-h-arrow{display:grid;place-items:center;flex:none;width:46px;height:46px;padding:0;border:2px solid #FFF;border-radius:50%;background:#EEF7FF;color:#23486D;box-shadow:0 4px 8px #2A659234;cursor:pointer}
+.um-h-arrow:disabled{opacity:.42;box-shadow:none;cursor:default}
+.um-h-rail{--card:clamp(172px,66vw,254px);--gap:12px;display:flex;gap:var(--gap);align-items:stretch;min-width:0;padding:7px 8px 14px;overflow-x:auto;overflow-y:hidden;scroll-padding-inline:8px;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#7DACC9 transparent}
+.um-h-rail::-webkit-scrollbar{height:5px}.um-h-rail::-webkit-scrollbar-thumb{background:#7DACC9;border-radius:6px}
+.um-hsec .um-h-rail .um-h-t{flex:0 0 var(--card);min-width:0;scroll-snap-align:start;animation:none}
+html.um-hseen .um-hsec .um-h-rail .um-h-t{animation:none}
+.um-hsec .um-h-rail .um-h-pic::before{padding-top:72%}
+.um-hsec .um-h-rail .um-h-n{min-height:44px;font-size:clamp(17px,4.6vmin,22px)}
+.um-h-rail:focus-visible,.um-h-rail .um-h-t:focus-visible,.um-h-arrow:focus-visible{outline:3px solid #235D96;outline-offset:1px}
+@media (min-width:620px){.um-h-rail{--card:clamp(210px,32vw,254px);--gap:15px}}
 @keyframes um-h-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (min-width: 600px){.um-h{--cols:4}}
 @media (min-width: 600px) and (max-height: 500px){.um-h{--cols:5;--g:12px}}
@@ -1837,9 +1850,12 @@ window.__clouds(document.querySelectorAll('#boot .bt-sky svg, #um-scene .bt-sky 
 
 <sc-if value="{{showGames}}" hint-placeholder-val="{{ true }}">
 <section class="um-hsec um-hsec-all" style="--d: -.6s" aria-label="Все игры">
-<h2 class="um-hidden-t">Все игры</h2>
 <div class="um-skf" role="group" aria-label="Что развивает"><sc-for list="{{allF}}" as="f" hint-placeholder-count="6"><button type="button" class="press {{f.cls}}" style="--sc: {{f.c}}" onClick="{{f.go}}" aria-pressed="{{f.on}}">{{f.t}}</button></sc-for></div>
-<div class="um-h">
+<div class="um-h-nav"><h2 id="um-h-games">Игры</h2><div class="um-h-arrows" role="group" aria-label="Листать игры">
+  <button type="button" class="press um-h-arrow" onClick="{{homeCarousel.prev}}" disabled="{{homeCarousel.prevOff}}" aria-controls="um-h-carousel" aria-label="Листать игры влево"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 5-7 7 7 7"></path></svg></button>
+  <button type="button" class="press um-h-arrow" onClick="{{homeCarousel.next}}" disabled="{{homeCarousel.nextOff}}" aria-controls="um-h-carousel" aria-label="Листать игры вправо"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 5 7 7-7 7"></path></svg></button>
+</div></div>
+<div id="um-h-carousel" class="um-h-rail" role="group" aria-labelledby="um-h-games" tabindex="0" onKeyDown="{{homeCarousel.key}}">
 <sc-for list="{{tiles}}" as="w" hint-placeholder-count="12">
 <button type="button" class="press um-h-t {{w.cls}}" style="--i: {{w.i}}" onClick="{{w.open}}" aria-label="{{w.title}}"><span class="um-h-pic"><img class="um-h-img" src="{{w.img}}" alt="" draggable="false"><sc-if value="{{w.hasSk}}" hint-placeholder-val="{{ false }}"><span class="um-h-sk" style="--sc: {{w.skc}}">{{w.sk}}</span></sc-if></span><span class="um-h-n">{{w.title}}</span></button>
 </sc-for>
@@ -6351,6 +6367,7 @@ class Component extends DCLogic {
     var reduce = false; try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
     var self = this; if (!reduce) this._deco = setInterval(function () { self.shuffleDeco(); }, 5000);
     this.trainDrag();
+    this.homeCarouselWatch();
     // для проверки: ?demo=<игра>&t=<тема> открывает сразу финал темы, а с &task=<N> — её N-е задание
     try { var dm = /[?&]demo=([a-z]+)/.exec(window.location.search); if (dm && GAME_BY[dm[1]]) { var me2 = this; setTimeout(function () { if (!me2.state.age) return; var dt = /[?&]t=(\d+)/.exec(window.location.search); me2.openTopic(dm[1], dt ? +dt[1] : 0); me2.setState({ intro: null }); var s3 = me2.state, tk = /[?&]task=(\d+)/.exec(window.location.search), last = tk ? Math.min(+tk[1], s3.tasks.length - 1) : s3.tasks.length - 1; me2.setState({ ti: last }); me2.finInit(s3.tasks[last]); }, 50); } } catch (e) {}
     // голоса браузер подгружает не сразу; задания озвучиваем, только если есть русский голос
@@ -6495,11 +6512,43 @@ class Component extends DCLogic {
 
   // из игры возвращаемся в тот раздел главной, где она лежит («Игры» или «Развивашки»); с главной — к выбору раздела
   go(screen) { var st0 = this.state, tab = screen === 'home' && (st0.screen === 'game' || st0.screen === 'result' || st0.screen === 'hub') && GAME_BY[st0.hub] ? (PLAY_GAMES[st0.hub] ? 'play' : 'learn') : '';
-    this.clearTimers(); this.stopSpeech(); this.snd('tap'); this.setState(Object.assign({ screen: screen, confirmReset: false, resetDone: false, agePick: false, homeTab: tab }, fresh())); this.top(); if (screen === 'who' && this.state.sound && VOICE['say-who']) this.playVoice('say-who'); }
+    this.clearTimers(); this.stopSpeech(); this.snd('tap'); this.setState(Object.assign({ screen: screen, confirmReset: false, resetDone: false, agePick: false, homeTab: tab }, fresh())); this.top(); if (screen === 'home') this.homeCarouselSchedule(false); if (screen === 'who' && this.state.sound && VOICE['say-who']) this.playVoice('say-who'); }
   // знакомство: слайды 0–2, потом выбор возраста (3)
   onbGo(n) { this.snd('tap'); this.setState({ onb: Math.max(0, Math.min(3, n)) }); }
   onbDone() { var a = this.state.onbAge; if (!a) return; this.pickAge(a <= 4 ? '3-4' : '5-6'); }
-  pickAge(id) { this.snd('tap'); this.setState({ age: id, cat: 'all', agePick: false }); this.persist({ age: id }); this.top(); }
+  pickAge(id) { this.snd('tap'); this.setState({ age: id, cat: 'all', agePick: false }); this.persist({ age: id }); this.top(); this.homeCarouselSchedule(true); }
+  homeCarouselWatch() {
+    if (typeof document === 'undefined' || !document.addEventListener) return;
+    var self = this;
+    document.addEventListener('scroll', function (e) {
+      if (e.target.id === 'um-h-carousel') self.homeCarouselSync(e.target);
+    }, { capture: true, passive: true });
+    window.addEventListener('resize', function () { self.homeCarouselSchedule(false); });
+    this.homeCarouselSchedule(false);
+  }
+  homeCarouselSchedule(reset) {
+    if (typeof requestAnimationFrame === 'undefined') return;
+    var self = this;
+    requestAnimationFrame(function () {
+      var rail = document.getElementById('um-h-carousel');
+      if (!rail) return;
+      if (reset) rail.scrollLeft = 0;
+      self.homeCarouselSync(rail);
+    });
+  }
+  homeCarouselSync(rail) {
+    var left = rail.scrollLeft > 2, right = rail.scrollWidth - rail.clientWidth - rail.scrollLeft > 2;
+    if (left !== this.state.homeCanLeft || right !== this.state.homeCanRight) this.setState({ homeCanLeft: left, homeCanRight: right });
+  }
+  homeCarouselMove(direction) {
+    var rail = document.getElementById('um-h-carousel');
+    if (!rail || rail.children.length < 2) return;
+    var step = rail.children[1].offsetLeft - rail.children[0].offsetLeft, left = rail.scrollLeft;
+    if (!step) return;
+    var index = direction > 0 ? Math.floor((left + 2) / step) + 1 : Math.ceil((left - 2) / step) - 1;
+    var behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    rail.scrollTo({ left: Math.max(0, Math.min(index * step, rail.scrollWidth - rail.clientWidth)), behavior: behavior });
+  }
   toggleSound() {
     var sound = !this.state.sound; if (!sound) { this.stopSpeech(); this.paintGlitterStop(); }
     this.setState({ sound: sound }); this.persist({ sound: sound }); if (sound) this.snd('tap', 0, true);
@@ -7622,8 +7671,9 @@ class Component extends DCLogic {
     });
     var skf = st.skf || '', mkT = function (a) { return a.filter(function (w) { return !skf || w.id === 'daily' || w.id === 'daily-done' || (SKILL_OF[w.id] && SKILL_OF[w.id].k === skf); }).map(function (w, i) { var sk = SKILL_OF[w.id]; return { title: w.title, cls: w.cls || '', open: w.open, img: w.id === 'poems' ? 'poems/cover-photo.jpg' : w.id === 'wash' ? 'tiles/wash-workshop.jpg' : 'tiles/' + w.id + '.svg', i: i, hasSk: !!sk, sk: sk ? sk.k : '', skc: sk ? sk.c : '' }; }); };
     var tiles = mkT(allT), learnAll = allT.filter(function (w) { return LEARN_IDS[w.id]; }), playAll = allT.filter(function (w) { return !LEARN_IDS[w.id]; }), learnTiles = mkT(learnAll), playTiles = mkT(playAll);
-    var mkF = function (a) { var seen = {}, out = [{ t: 'Все', c: '#23395B', on: !skf ? 'true' : 'false', cls: !skf ? 'um-on' : '', go: function () { self.snd('tap'); self.setState({ skf: '' }); } }];   /* фильтр по навыкам: только те, что есть в разделе */
-      SKILLS.forEach(function (sk) { if (a.some(function (w) { return SKILL_OF[w.id] === sk; }) && !seen[sk.k]) { seen[sk.k] = 1; var on = skf === sk.k; out.push({ t: sk.k, c: sk.c, on: on ? 'true' : 'false', cls: on ? 'um-on' : '', go: function () { self.snd('tap'); self.setState({ skf: on ? '' : sk.k }); } }); } }); return out; };
+    var setSkill = function (k) { self.snd('tap'); self.setState({ skf: k }); self.homeCarouselSchedule(true); };
+    var mkF = function (a) { var seen = {}, out = [{ t: 'Все', c: '#23395B', on: !skf ? 'true' : 'false', cls: !skf ? 'um-on' : '', go: function () { setSkill(''); } }];
+      SKILLS.forEach(function (sk) { if (a.some(function (w) { return SKILL_OF[w.id] === sk; }) && !seen[sk.k]) { seen[sk.k] = 1; var on = skf === sk.k; out.push({ t: sk.k, c: sk.c, on: on ? 'true' : 'false', cls: on ? 'um-on' : '', go: function () { setSkill(on ? '' : sk.k); } }); } }); return out; };
     var learnF = mkF(learnAll), playF = mkF(playAll); var allF = mkF(allT);   /* 20.11: выбор «Учимся / Играем» убран по просьбе владельца — сразу все игры с фильтром по навыкам */
     var mkB = function (key, word, cols) { return word.split('').map(function (t, i) { var x = 500 + (i - 2.5) * 160, u = (x - 20) / 960, y = 70 + 320 * u * (1 - u); return { id: key + i, i: i, t: t, img: HB_IMG[cols[i]], x: ((x - 66) / 10).toFixed(2), y: ((y - 66) / 2.5).toFixed(2), tap: function () { self.beadHop(key + i, i); } }; }); };
     var learnBeads = mkB('l', 'Учимся', [4, 5, 0, 1, 2, 3]), playBeads = mkB('p', 'Играем', [0, 1, 2, 3, 4, 5]);
@@ -7733,13 +7783,13 @@ class Component extends DCLogic {
       isHome: st.ready && st.screen === 'home' && !!age, isGame: st.ready && st.screen === 'game', isResult: st.ready && st.screen === 'result', isRest: st.ready && st.screen === 'rest',
       rest: { left: st.restLeft > 0 ? 'Ещё ' + st.restLeft + ' с' : 'Можно продолжать!', wait: st.restLeft > 0, bg: st.restLeft > 0 ? '#B4BEDA' : accent, go: function () { self.restDone(); } }, isProgress: st.ready && st.screen === 'progress', isParents: st.ready && st.screen === 'parents', showIntro: !age || st.agePick, showGames: !!age && !st.agePick, canCancelAge: !!age && st.agePick, ageLabel: age ? ageText(age) : '', heroItems: st.heroItems,
       parentsOpen: !!st.parentsOpen, parentsAria: st.parentsOpen ? 'true' : 'false', parentsCh: st.parentsOpen ? 'um-open' : '', toggleParents: function () { self.snd('tap'); self.setState({ parentsOpen: !self.state.parentsOpen }); },
-      changeAge: function () { self.snd('tap'); self.setState({ agePick: true }); self.top(); }, cancelAge: function () { self.snd('tap'); self.setState({ agePick: false }); },
+      changeAge: function () { self.snd('tap'); self.setState({ agePick: true }); self.top(); }, cancelAge: function () { self.snd('tap'); self.setState({ agePick: false }); self.homeCarouselSchedule(false); },
       isHub: st.ready && st.screen === 'hub', hub: hub,
       isAuth: st.ready && st.screen === 'auth', isWho: st.ready && st.screen === 'who', isKid: st.ready && st.screen === 'kid', isAccount: st.ready && st.screen === 'account', isGate: st.ready && st.screen === 'gate',
       me: me, auth: auth, who: who, kidf: kidf, acct: acct, gate: gate, notice: notice,
       skyCls: st.screen === 'game' ? 'um-sky um-calm' : 'um-sky', headCls: st.screen === 'game' || st.screen === 'rest' || st.screen === 'mytrain' || (st.screen === 'home' && !age) ? 'um-head-off' : '', showFooter: st.screen !== 'game' && st.screen !== 'mytrain' && st.screen !== 'result' && st.screen !== 'limit' && st.screen !== 'home',
       plants: st.plants.map(function (d) { var v = decoVals(d, 'um-dsway'); v.wk = v.is_tree ? 'um-wt' : 'um-wfl'; return v; }), showGrove: st.ready && (st.screen === 'home' || st.screen === 'result' || st.screen === 'limit'),
-      goHome: function () { self.go('home'); }, goLogo: function () { try { sessionStorage.removeItem('um.hsec'); } catch (e) {} self.setState({ hsec: '' }); if (st.screen !== 'home') self.go('home'); self.top(); }, goParents: function () { self.paintThumbs(); self.parentGo({ screen: 'parents' }); }, goProfile: function () { self.go('progress'); }, showBack: st.screen !== 'home',
+      goHome: function () { self.go('home'); }, goLogo: function () { try { sessionStorage.removeItem('um.hsec'); } catch (e) {} self.setState({ hsec: '' }); if (st.screen !== 'home') self.go('home'); else self.homeCarouselSchedule(true); self.top(); }, goParents: function () { self.paintThumbs(); self.parentGo({ screen: 'parents' }); }, goProfile: function () { self.go('progress'); }, showBack: st.screen !== 'home',
       profCur: st.screen === 'progress' ? 'page' : 'false', profAria: 'Мой профиль: ' + starsWord(total), soundIc: st.sound ? '#1E2A4A' : '#9AA6C4', soundCls: st.sound ? '' : 'um-hb-mute',
       nav: nav, navCls: st.screen === 'game' ? 'um-hide' : '', ages: ages, cats: cats, games: games, needAge: !age, hasAge: !!age,
       cells: cells, lvl: lvl,
@@ -7750,6 +7800,14 @@ class Component extends DCLogic {
       game: game, canSpeak: st.sound && (speechOk || !!(st.screen === 'game' && st.tasks[st.ti] && VOICE[st.tasks[st.ti].audio])), speak: function () { self.speak(); },
       restart: function () { if (st.level && st.level.topic) self.openTopic(st.level.g, st.level.n - 1); else if (st.level) self.openLevel(st.level.g, st.level.d, st.level.n); },
       res: (res.noNext = !res.hasNext, res),
+      homeCarousel: {
+        prevOff: !st.homeCanLeft, nextOff: tiles.length < 2 || st.homeCanRight === false,
+        prev: function () { self.homeCarouselMove(-1); }, next: function () { self.homeCarouselMove(1); },
+        key: function (e) {
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          e.preventDefault(); self.homeCarouselMove(e.key === 'ArrowRight' ? 1 : -1);
+        }
+      },
       progAges: progAges, hasProgress: total > 0, noProgress: total === 0, pf: pf, ed: ed, tiles: tiles, learnTiles: learnTiles, playTiles: playTiles, learnF: learnF, playF: playF, allF: allF, learnBeads: learnBeads, playBeads: playBeads, hd: hd, rootCls: (st.screen === 'home' || st.screen === 'result' || st.screen === 'limit' || st.screen === 'mytrain' ? 'um-root-home' : '') + (st.screen === 'game' && st.ready ? ' um-root-game' : ''), meAva: meAva, meName: myName || 'Мой профиль', meCls: st.screen === 'home' ? '' : 'um-me-off', par: par, mt: mt, goMyTrain: function () { self.openMyTrain(); }, isMyTrain: st.ready && st.screen === 'mytrain', isLimit: st.ready && st.screen === 'limit',
       ageInfo: [
         { label: '3–4', text: 'Без цифр и без чтения: каждое задание звучит голосом само. Цвета и названия предметов, один и много, тени, что пропало, большой и маленький, где больше и где меньше, найти такой же, что лишнее, простые пары.' },
