@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
-<script>if (window.caches) caches.keys().then(function (k) { k.forEach(function (n) { if (n !== 'umnyasha-d50952c4ec72') caches.delete(n); }); });</script>
+<script>if (window.caches) caches.keys().then(function (k) { k.forEach(function (n) { if (n !== 'umnyasha-fdb714e042dd') caches.delete(n); }); });</script>
 <style>
 /* заставка при запуске (как экран загрузки в детских приложениях): лучи, объёмные буквы, летающие фигурки */
 #boot{position:fixed;inset:0;z-index:1000;overflow:hidden;background:linear-gradient(180deg,#46B9FF 0%,#8EDCFF 38%,#D8F7FF 66%);transition:opacity .6s ease,transform .6s ease;cursor:pointer}
@@ -472,9 +472,7 @@ html.um-hseen .um-hsec .um-h-pic::after{animation:um-shine 9s ease-in-out calc(3
 .um-home-veil{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.28) 30%,rgba(255,255,255,.42) 100%)}
 .um-me{min-height:50px;padding:3px 12px 3px 4px;border-radius:999px;box-shadow:0 6px 16px -8px rgba(60,40,150,.45)}
 @media (max-width: 520px){.um-hsec .um-h{--g:12px}.um-hsec .um-h-t{padding:5px;border-radius:22px}.um-hsec .um-h-img{border-radius:17px}}
-/* Выбор игр в общей бухте */
-.um-root-islands #um-scene{display:none}
-.um-root-islands::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#79DDD9 url(tiles/islands/bay.webp) center 48%/cover no-repeat}
+/* Острова игр над лугом с прежним цветочным передним планом */
 .um-home-main{max-width:1120px;margin:0 auto;padding:4px 16px 0;box-sizing:border-box;display:flex;flex-direction:column;gap:24px}
 .um-root-islands .um-home-main{width:100%;max-width:none;min-height:calc(100vh - 124px);min-height:calc(100svh - 124px);padding:0 0 max(12px,env(safe-area-inset-bottom));gap:clamp(10px,2vh,20px);justify-content:center}
 .um-root-islands .um-head{width:calc(100% - 40px);max-width:1280px}
@@ -485,10 +483,7 @@ html.um-hseen .um-hsec .um-h-pic::after{animation:um-shine 9s ease-in-out calc(3
 .um-h-island{position:relative;display:grid;grid-template-rows:var(--art-height) auto;justify-items:center;align-content:end;flex:0 0 var(--card);min-width:0;scroll-snap-align:start;appearance:none;border:0;padding:0 2px 3px;background:none;color:#123C4B;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .um-h-island:last-child{scroll-snap-align:end}
 .um-h-sprite{display:grid;place-items:end center;position:relative;width:100%;height:100%;min-height:0;isolation:isolate;transition:transform .24s cubic-bezier(.2,.8,.25,1.3)}
-.um-h-sprite::before,.um-h-sprite::after{content:"";position:absolute;z-index:-1;bottom:-1%;left:5%;right:5%;height:19%;border-radius:50%;transform:rotate(-3deg)}
-.um-h-sprite::before{background:radial-gradient(ellipse,#095D585e 13%,#0C827F48 50%,transparent 73%)}
-.um-h-sprite::after{bottom:0;left:2%;right:2%;height:15%;border-bottom:2px solid #E5FFF485;opacity:.72}
-.um-h-sprite img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:50% 100%;user-select:none;pointer-events:none;filter:drop-shadow(0 3px 1px #166A6732)}
+.um-h-sprite img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;object-position:50% 100%;user-select:none;pointer-events:none;filter:drop-shadow(0 5px 3px #2758793b)}
 .um-h-island-name{position:relative;min-height:44px;max-width:100%;display:flex;align-items:center;justify-content:center;gap:7px;box-sizing:border-box;padding:5px 20px;margin-top:8px;border:1px solid #FFFFF5;border-radius:20px;background:#F7FFF0;color:#153E49;font-size:clamp(15px,2.2vw,22px);font-weight:950;line-height:1.1;text-align:center;text-wrap:balance;box-shadow:0 3px 0 #7CBDAC,0 6px 12px #14665F30}
 .um-h-daily .um-h-island-name{background:#FFF0BC;color:#693F0E;border-color:#FFF8D6;box-shadow:0 3px 0 #CE9D4A,0 6px 12px #14665F30}
 .um-h-island:active .um-h-sprite{transform:translateY(3px) scale(.97)}
